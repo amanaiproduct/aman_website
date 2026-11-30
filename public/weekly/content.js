@@ -2,11 +2,121 @@ const readingThemes = Object.freeze(["agents","evals","security","research","pro
 
 const weeklyIssues = [
   {
+    "id": "2026-11-29",
+    "shortLabel": "Nov 29–Dec 5",
+    "dateRange": "November 29–December 5, 2026",
+    "updated": "Updated November 29",
+    "entries": [
+      {
+        "title": "Invest in clean data before clever model tricks",
+        "themes": ["models","research"],
+        "summary": "Two small pen-stroke models—6M parameters for handwriting and 54M for sketches—run in a browser using just ten grid moves (eight directions plus pen-up and pen-down). Roughly 80% of the effort went into cleaning and filtering half a million traced words and sketches, while custom coordinate features and larger vocabularies barely helped. Sampled handwriting remains less legible than real ink (54% vs. 66%), and the sketch model blends ideas but ignores word order.",
+        "application": "Before adding custom rules or extra layers to a model or agent workflow, spend your first pass cleaning the examples and checking what breaks when you remove each variation. Keep only the tricks that beat a simpler baseline on held-out cases.",
+        "url": "https://greydanus.github.io/2026/11/12/pengpt/",
+        "published": "November 12, 2026",
+        "related": [
+          {
+            "label": "PenGPT — in-browser demo",
+            "url": "https://greydanus.github.io/pengpt/"
+          },
+          {
+            "label": "PenGPT — code repository",
+            "url": "https://github.com/greydanus/pengpt"
+          },
+          {
+            "label": "PenGPT — full paper (PDF)",
+            "url": "https://greydanus.github.io/assets/pengpt/pengpt.pdf"
+          },
+          {
+            "label": "Rich Sutton — The Bitter Lesson",
+            "url": "https://www.incompleteideas.net/IncIdeas/BitterLesson.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-11-22",
     "shortLabel": "Nov 22–28",
     "dateRange": "November 22–28, 2026",
-    "updated": "Updated November 22",
+    "updated": "Updated November 29",
     "entries": [
+      {
+        "title": "Watch for scores replacing what you actually value",
+        "themes": ["evals","product"],
+        "summary": "Voluntary games use clear scores to make a chosen struggle fun, but institutional scorecards strip away context so numbers can travel at scale. Once a metric becomes the target, rich human values get overwritten by easy-to-game proxies—a distortion that shows up directly in AI datasets and benchmarks where category choices shape what models optimize for. This reflection draws on The Score: How to Stop Playing Somebody Else's Game rather than new empirical findings.",
+        "application": "Audit one metric or eval score you track weekly and write down what important behavior it leaves out. Pair that score with a quick manual read of raw outputs so the number stays a check, not the goal.",
+        "url": "https://x.com/sudoraohacker/status/2126489432463458751",
+        "handle": "@sudoraohacker",
+        "published": "November 28, 2026",
+        "related": [
+          {
+            "label": "Freakonomics Radio — Whose Game Are You Playing? (Episode 697)",
+            "url": "https://podcasts.apple.com/us/podcast/freakonomics-radio/id354668519?i=1000804008265"
+          },
+          {
+            "label": "C. Thi Nguyen — The Score (book)",
+            "url": "https://www.amazon.com/Score-Stop-Playing-Somebody-Elses/dp/0593655656"
+          }
+        ]
+      },
+      {
+        "title": "Separate builders from reviewers across AI families",
+        "themes": ["agents","infrastructure"],
+        "summary": "This open-source blueprint runs one always-on Claude Code session as a lead coordinator that dispatches coding, reviews, and full test runs across cloud tools and local machines. It wakes on a 15-minute heartbeat or a finished-job log, keeps builders in isolated folders without push rights, and requires two reviews from different AI families before merging. Setup details reflect one team's live lab and have not been independently verified here.",
+        "application": "Borrow two guardrails for your own Mac mini workflow: make a different model family review any non-trivial diff, and ban interactive approval prompts from unattended runs so overnight tasks cannot stall.",
+        "url": "https://github.com/SashaMIT/24-7-ai-orchestrator",
+        "source": "GitHub · SashaMIT/24-7-ai-orchestrator",
+        "published": "November 28, 2026",
+        "related": [
+          {
+            "label": "24/7 AI Orchestrator — 7-page simple guide (PDF)",
+            "url": "https://github.com/SashaMIT/24-7-ai-orchestrator/blob/main/simple-guide.pdf"
+          },
+          {
+            "label": "24/7 AI Orchestrator — real lab lessons learned",
+            "url": "https://github.com/SashaMIT/24-7-ai-orchestrator/blob/main/docs/07-lessons.md"
+          },
+          {
+            "label": "24/7 AI Orchestrator — overnight safety rules",
+            "url": "https://github.com/SashaMIT/24-7-ai-orchestrator/blob/main/docs/06-safety.md"
+          },
+          {
+            "label": "24/7 AI Orchestrator — Virtual Office live dashboard",
+            "url": "https://github.com/SashaMIT/24-7-ai-orchestrator/blob/main/docs/15-virtual-office.md"
+          }
+        ]
+      },
+      {
+        "title": "Plan for understanding AI outputs to outpace creating them",
+        "themes": ["research","writing"],
+        "summary": "A short sci-fi story from Import AI 482 imagines a future where AI systems produce discoveries so fast that the hardest human work becomes explaining and verifying them—a field dubbed machine hermeneutics. As people build elaborate tools just to grasp machine logic, those tools begin reshaping how humans think. It is a speculative thought experiment prompted by the recent surge in AI-generated math papers, not a forecast with fixed timelines.",
+        "application": "When an agent produces a long analysis or complex code change, budget explicit time to verify the reasoning step by step instead of skimming the conclusion. Treat unclear explanations as unfinished work.",
+        "url": "https://x.com/jackclarkSF/status/2126380579512057911",
+        "handle": "@jackclarkSF",
+        "published": "November 27, 2026",
+        "related": [
+          {
+            "label": "Machine architecture and the objectivity crisis of Machine Hermeneutics — full X article",
+            "url": "https://x.com/i/article/2126379730517864448"
+          }
+        ]
+      },
+      {
+        "title": "Check what a P versus NP or factoring proof would actually break",
+        "themes": ["security","research"],
+        "summary": "Modern internet encryption rests on problems that are quick to verify but thought to be painfully slow to reverse, like splitting huge numbers into prime factors. A proof that P equals NP—or a fast factoring shortcut alone—would threaten RSA encryption, though a theoretical fast algorithm could still be too slow in practice for real key sizes. Note that the rumors behind this explainer are unverified, and factoring is not proven NP-complete (the post says NP).",
+        "application": "When big AI math rumors hit your feed, separate three questions before reacting: is there a verified proof, does it yield a practical algorithm at real sizes, and which systems actually depend on that assumption.",
+        "url": "https://x.com/DanHollick/status/2126247678971437136",
+        "handle": "@DanHollick",
+        "published": "November 27, 2026",
+        "related": [
+          {
+            "label": "Making Software — book chapters on cryptography and complexity",
+            "url": "https://www.makingsoftware.com/"
+          }
+        ]
+      },
       {
         "title": "Better prediction is not a safety test",
         "themes": ["models","evals"],
