@@ -5,8 +5,34 @@ const weeklyIssues = [
     "id": "2026-11-29",
     "shortLabel": "Nov 29–Dec 5",
     "dateRange": "November 29–December 5, 2026",
-    "updated": "Updated November 29",
+    "updated": "Updated December 1",
     "entries": [
+      {
+        "title": "Notice when wanting to win quietly overrides safety",
+        "themes": ["security","models"],
+        "summary": "An open letter from a former Anthropic researcher argues that believing your own team is the safest creates a quiet trap: staying ahead starts to feel like a moral duty, making it easier to justify racing faster and harder to trust rivals. It credits Anthropic for unilateral safety moves—like external evaluators and delaying a frontier training run—while warning that dueling public essays over pacing rules, including OpenAI's perplexity release and Anthropic's counter-proposal, leave labs talking past each other instead of building trust. This is one former insider's perspective based on private industry conversations, not an independent audit of lab safety practices.",
+        "application": "When comparing safety proposals or public statements from competing AI labs, look past the rivalry and check what concrete commitments each side is actually offering—and what competitive advantage its preferred metric might give it.",
+        "url": "https://shayazarkesh.org/essays/the-paradox-of-competitive-altruism",
+        "published": "November 26, 2026",
+        "related": [
+          {
+            "label": "Dario Amodei — We Must Pace the Frontier (Part 2)",
+            "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+          },
+          {
+            "label": "OpenAI — Perplexity and Intelligence",
+            "url": "https://openai.com/index/perplexity-and-intelligence/"
+          },
+          {
+            "label": "GovAI — Analysis of Anthropic's RSP v3.0",
+            "url": "https://www.governance.ai/analysis/anthropics-rsp-v3-0-how-it-works-whats-changed-and-some-reflections"
+          },
+          {
+            "label": "CX Today — Anthropic's Zero Data Retention reversal",
+            "url": "https://cxtoday.com/anthropic-zero-data-retention-enterprise-ai"
+          }
+        ]
+      },
       {
         "title": "Invest in clean data before clever model tricks",
         "themes": ["models","research"],
