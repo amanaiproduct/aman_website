@@ -5,8 +5,35 @@ const weeklyIssues = [
     "id": "2026-11-29",
     "shortLabel": "Nov 29–Dec 5",
     "dateRange": "November 29–December 5, 2026",
-    "updated": "Updated December 4",
+    "updated": "Updated December 5",
     "entries": [
+      {
+        "title": "Measure repeat reliability, not just average eval scores",
+        "themes": ["evals","agents"],
+        "summary": "A teardown of 12 public agent benchmarks finds evidence in eight of them that graders failed correct work—often because tests checked unstated requirements—while loose checks also passed wrong answers, including hallucinations in over 60% of passing Harvey LAB outputs. On the model side, failures repeatedly trace to skipping verification, stopping early, or dropping stated constraints. The essay argues benchmarks should track repeat reliability (passing every trial, not just average pass rate) and human review time instead of cheap token cost; several of its broader proposals are explicitly flagged as personal takes rather than settled findings.",
+        "application": "Run one recurring agent task five times instead of once to measure how often it passes every run, and inspect one recent failing test to confirm the grader is not enforcing an unstated requirement.",
+        "url": "https://x.com/eugeneyan/status/2125418696248095188",
+        "handle": "@eugeneyan",
+        "published": "November 25, 2026",
+        "related": [
+          {
+            "label": "Lessons from 12 Evals: Where They Break and What to Measure Instead — full article",
+            "url": "https://eugeneyan.com/writing/public-evals"
+          },
+          {
+            "label": "Terminal-Bench — CLI agent benchmark",
+            "url": "https://www.tbench.ai"
+          },
+          {
+            "label": "OSWorld 2.0 — computer-use benchmark (arXiv)",
+            "url": "https://arxiv.org/abs/2606.29537"
+          },
+          {
+            "label": "GDPval — economically valuable tasks benchmark (arXiv)",
+            "url": "https://arxiv.org/abs/2510.04374"
+          }
+        ]
+      },
       {
         "title": "Make models track what the reader actually knows",
         "themes": ["evals","models"],
