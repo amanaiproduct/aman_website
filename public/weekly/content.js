@@ -5,8 +5,31 @@ const weeklyIssues = [
     "id": "2026-11-29",
     "shortLabel": "Nov 29–Dec 5",
     "dateRange": "November 29–December 5, 2026",
-    "updated": "Updated December 1",
+    "updated": "Updated December 4",
     "entries": [
+      {
+        "title": "Make models track what the reader actually knows",
+        "themes": ["evals","models"],
+        "summary": "A multi-turn teaching benchmark finds that frontier models lose a simulated student on 39%–61% of turns after the first by leaning on unexplained concepts—even though those same models identify what the student lacks 79%–89% of the time when asked directly. Explicitly prompting a model to track what the learner knows—or steering one internal direction (the K Vector) in Qwen 3.8-27B—roughly cuts prerequisite errors in half. Results come from simulated learners, one judge model, one main topic (how transformers work), and internal steering tested on a single open-weights model rather than live students.",
+        "application": "When using an AI to learn an unfamiliar topic or explain complex code, add a standing prompt telling it to track what you already know, introduce missing building blocks before using them, and avoid over-explaining basics you have already confirmed.",
+        "url": "https://x.com/nicochristie/status/2128902806375747996",
+        "handle": "@nicochristie",
+        "published": "December 4, 2026",
+        "related": [
+          {
+            "label": "Lazy Theory of Mind Makes LLMs Bad Teachers — full Off Policy study",
+            "url": "https://offpolicyinc.com/work/theory-of-mind/"
+          },
+          {
+            "label": "@BrainsAndTennis — full launch thread",
+            "url": "https://x.com/BrainsAndTennis/status/2128902259178426823"
+          },
+          {
+            "label": "Off Policy — benchmark and K Vector repository",
+            "url": "https://github.com/offpolicyinc/theory-of-mind"
+          }
+        ]
+      },
       {
         "title": "Notice when wanting to win quietly overrides safety",
         "themes": ["security","models"],
