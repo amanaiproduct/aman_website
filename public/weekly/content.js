@@ -2,6 +2,40 @@ const readingThemes = Object.freeze(["agents","evals","security","research","pro
 
 const weeklyIssues = [
   {
+    "id": "2026-12-06",
+    "shortLabel": "Dec 6–12",
+    "dateRange": "December 6–12, 2026",
+    "updated": "Updated December 9",
+    "entries": [
+      {
+        "title": "Use an interactive plain-English map of how neural networks work",
+        "themes": ["research","models"],
+        "summary": "Inside the Black Box is an 11-chapter interactive guide to mechanistic interpretability—reverse-engineering the internal algorithms neural networks learn during training. Written in plain English with interactive widgets in every chapter, it traces the field from 2013 vision features through superposition, sparse autoencoders, and attribution graphs to 2026's pragmatic turn toward production probes, system-card audits, and testing methods against simple baselines. As the guide notes, plain language leaves out technical detail, so treat it as a map and read the linked papers before relying on specific claims.",
+        "application": "Pick the 4.5-hour safety-focused track (or jump straight to chapters 7, 9, and 11) the next time a model safety report mentions probes, steering vectors, or attribution graphs, so you can separate proven diagnostics from hype.",
+        "url": "https://mechinterp.neuralavb.com/",
+        "published": "2026",
+        "related": [
+          {
+            "label": "Chapter 7 — Probing and steering",
+            "url": "https://mechinterp.neuralavb.com/07-probing-steering.html"
+          },
+          {
+            "label": "Chapter 9 — Circuit tracing and attribution graphs",
+            "url": "https://mechinterp.neuralavb.com/09-circuit-tracing.html"
+          },
+          {
+            "label": "Chapter 11 — Uses, debates, and the 2026 frontier",
+            "url": "https://mechinterp.neuralavb.com/11-frontier.html"
+          },
+          {
+            "label": "Chapter 12 — Glossary, timeline, and reading list",
+            "url": "https://mechinterp.neuralavb.com/12-reference.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-11-29",
     "shortLabel": "Nov 29–Dec 5",
     "dateRange": "November 29–December 5, 2026",
