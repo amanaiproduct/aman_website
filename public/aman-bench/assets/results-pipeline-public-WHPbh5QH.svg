@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1228" width="780" height="1228" role="img" aria-labelledby="t d">
-<title id="t">How a benchmark result is made and where it is kept</title>
-<desc id="d">A task is run in one of three ways: hosted on Kaggle, locally through Kaggle's model proxy, or in a local sandbox. Only hosted runs are kept by Kaggle. Hosted and proxy runs are kept on the author's machine and in a private GitHub repository; sandbox runs are kept on the author's machine only. Hosted and proxy replies are graded again at every build; sandbox turns are graded once, in the sandbox.</desc>
+<title id="t">How a benchmark result is built and where it lives</title>
+<desc id="d">Tasks run in one of three ways: hosted on Kaggle, locally on my Mac through Kaggle's model proxy, or inside a local sandbox. Kaggle only stores hosted runs. Hosted and proxy runs live on my Mac and in a private GitHub repo; sandbox runs stay on my Mac only. Hosted and proxy replies get regraded on every build, while sandbox turns are graded once inside the sandbox.</desc>
 <rect x="0.5" y="0.5" width="779" height="1227" rx="16" fill="#1a1a1a" stroke="#2b2b2b"/>
 <g transform="translate(32 32)">
 <text x="0" y="11" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#8f8f8f" letter-spacing="0.08em">ONE DEFINITION PER TASK</text>
 <rect x="0.5" y="24.5" width="467" height="87" rx="10" fill="#141414" stroke="#2e2e2e"/>
 <text x="16" y="51" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#ffffff">tasks/&lt;slug&gt;.py</text>
-<text x="16" y="73" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">The rules, the cases, the answer key and the checker in one file,</text>
-<text x="16" y="91" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">built from specs/&lt;slug&gt;.json. Both ways of asking a model use it.</text>
+<text x="16" y="73" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">The rules, cases, answer key, and checker live in one file,</text>
+<text x="16" y="91" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">built from specs/&lt;slug&gt;.json. Both single-turn runners use it.</text>
 <rect x="496.5" y="24.5" width="219" height="87" rx="10" fill="#141414" stroke="#2e2e2e"/>
 <text x="512" y="51" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#ffffff">harbor/tasks/&lt;task&gt;/</text>
-<text x="512" y="73" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="700">A container, two turns and</text>
+<text x="512" y="73" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="700">A container, 2 turns, and</text>
 <text x="512" y="91" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="700">a checker for each turn.</text>
 <path d="M110 112V141" stroke="#757575" stroke-width="1.25" fill="none"/>
 <path d="M106 139L110 146L114 139" stroke="#757575" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -21,25 +21,25 @@
 <text x="0" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff" data-limit="220">Hosted on Kaggle</text>
 <text x="0" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#d6d6d6" data-limit="220">kaggle b t run &lt;slug&gt;</text>
 <text x="0" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#d6d6d6" data-limit="220">-m &lt;model&gt;</text>
-<text x="0" y="240" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="220">Kaggle runs the uploaded task</text>
-<text x="0" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="220">against a model it hosts. The newest</text>
-<text x="0" y="276" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="220">models can only be run this way.</text>
-<text x="248" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff" data-limit="468">Local, through the proxy</text>
+<text x="0" y="240" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="220">Kaggle runs the uploaded task on</text>
+<text x="0" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="220">models it hosts. The newest models</text>
+<text x="0" y="276" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="220">are only available this way.</text>
+<text x="248" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff" data-limit="468">Local, via the proxy</text>
 <text x="248" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#d6d6d6" data-limit="468">scripts/run_local.py &lt;slug&gt;</text>
 <text x="248" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#d6d6d6" data-limit="468">--model &lt;name&gt;</text>
-<text x="248" y="240" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="468">A local machine runs the same file.</text>
+<text x="248" y="240" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="468">My Mac runs the same task file.</text>
 <text x="248" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="468">Each question goes to the model</text>
 <text x="248" y="276" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="468">through Kaggle&#x27;s model proxy.</text>
-<text x="496" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff" data-limit="716">Sandbox, run locally</text>
+<text x="496" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff" data-limit="716">Sandbox, on my Mac</text>
 <text x="496" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#d6d6d6" data-limit="716">harbor/run_in_vm.sh &lt;job&gt;</text>
 <text x="496" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#d6d6d6" data-limit="716">&lt;agent&gt; &lt;model&gt;</text>
 <text x="496" y="240" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="716">An agent works in a container for</text>
-<text x="496" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="716">two turns. Its model comes through</text>
-<text x="496" y="276" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="716">the proxy or a provider&#x27;s own key.</text>
+<text x="496" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="716">2 turns, calling models through</text>
+<text x="496" y="276" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="716">the proxy or a provider API key.</text>
 <path d="M0 296.5H716" stroke="#2e2e2e"/>
-<text x="0" y="318" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="716">Runs on Kaggle or through its proxy spend one allowance: $10 a day, $100 a month.</text>
+<text x="0" y="318" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="716">Runs on Kaggle or its proxy share one budget: $10 a day, $100 a month.</text>
 <rect x="0.5" y="346.5" width="219" height="61" rx="10" fill="#141414" stroke="#2e2e2e"/>
-<text x="16" y="371" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#f2f2f2" data-limit="204">The run, kept by Kaggle</text>
+<text x="16" y="371" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#f2f2f2" data-limit="204">Saved on Kaggle</text>
 <text x="16" y="390" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#a6a6a6" data-limit="204">on the task&#x27;s private page</text>
 <path d="M40 408V443" stroke="#757575" stroke-width="1.25" fill="none"/>
 <path d="M36 441L40 448L44 441" stroke="#757575" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -51,17 +51,17 @@
 <rect x="0.5" y="450.5" width="219" height="83" rx="10" fill="#141414" stroke="#2e2e2e"/>
 <text x="16" y="475" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ffffff" data-limit="204">results/&lt;slug&gt;/&lt;version&gt;/</text>
 <text x="16" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ffffff" data-limit="204">&lt;model&gt;/&lt;run id&gt;/</text>
-<text x="16" y="518" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#a6a6a6" data-limit="204">The downloaded copy of the run</text>
+<text x="16" y="518" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#a6a6a6" data-limit="204">Downloaded copy of the run</text>
 <rect x="248.5" y="450.5" width="219" height="83" rx="10" fill="#141414" stroke="#2e2e2e"/>
 <text x="264" y="475" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ffffff" data-limit="452">reports/runs/&lt;slug&gt;/</text>
 <text x="264" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ffffff" data-limit="452">&lt;model&gt;/&lt;time&gt;/</text>
-<text x="264" y="518" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#a6a6a6" data-limit="452">Written as the run finishes</text>
+<text x="264" y="518" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#a6a6a6" data-limit="452">Saved right as the run ends</text>
 <rect x="496.5" y="450.5" width="219" height="83" rx="10" fill="#141414" stroke="#2e2e2e"/>
 <text x="512" y="475" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#ffffff" data-limit="700">harbor/jobs/&lt;job&gt;/&lt;trial&gt;/</text>
 <text x="512" y="518" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#a6a6a6" data-limit="700">Copied out of the sandbox</text>
-<text x="0" y="556" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="468">Each file holds every prompt sent, every reply, token counts, cost and time.</text>
-<text x="496" y="556" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="716">Each step the agent took, and</text>
-<text x="496" y="572" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="716">the reward for each turn.</text>
+<text x="0" y="556" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="468">Every file stores each prompt, reply, token count, cost, and duration.</text>
+<text x="496" y="556" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="716">Every step the agent took, plus</text>
+<text x="496" y="572" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="716">the score for each turn.</text>
 <path d="M110 578V607" stroke="#757575" stroke-width="1.25" fill="none"/>
 <path d="M106 605L110 612L114 605" stroke="#757575" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M358 578V607" stroke="#757575" stroke-width="1.25" fill="none"/>
@@ -69,26 +69,26 @@
 <path d="M606 586V607" stroke="#757575" stroke-width="1.25" fill="none"/>
 <path d="M602 605L606 612L610 605" stroke="#757575" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="0.5" y="614.5" width="467" height="107" rx="10" fill="#141414" stroke="#2e2e2e"/>
-<text x="16" y="643" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff">Graded again at every build</text>
-<text x="16" y="667" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">harbor/view.sh --refresh reads each saved reply and grades it with</text>
-<text x="16" y="685" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">today&#x27;s checker. Scores are computed, never stored: change a</text>
-<text x="16" y="703" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">checker and every score follows, and no reply is ever edited.</text>
+<text x="16" y="643" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff">Regraded on every build</text>
+<text x="16" y="667" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">harbor/view.sh --refresh reads each saved reply and runs today&#x27;s</text>
+<text x="16" y="685" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">checker. Scores get computed fresh every time: fix a checker and</text>
+<text x="16" y="703" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="452">every score updates automatically, with raw replies untouched.</text>
 <rect x="496.5" y="614.5" width="219" height="107" rx="10" fill="#141414" stroke="#2e2e2e"/>
 <text x="512" y="643" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff" data-limit="700">Graded in the sandbox</text>
-<text x="512" y="667" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="700">The task&#x27;s checker runs as each</text>
-<text x="512" y="685" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="700">turn ends and writes the reward.</text>
-<text x="512" y="703" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="700">It is not graded again.</text>
+<text x="512" y="667" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="700">Each turn runs its checker and</text>
+<text x="512" y="685" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="700">writes a score right away.</text>
+<text x="512" y="703" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="700">Sandbox runs aren&#x27;t regraded.</text>
 <path d="M234 722V751" stroke="#757575" stroke-width="1.25" fill="none"/>
 <path d="M230 749L234 756L238 749" stroke="#757575" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M606 722V751" stroke="#757575" stroke-width="1.25" fill="none"/>
 <path d="M602 749L606 756L610 749" stroke="#757575" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="0.5" y="758.5" width="715" height="69" rx="10" fill="#141414" stroke="#2e2e2e"/>
-<text x="16" y="786" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff">The report</text>
-<text x="16" y="808" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#a6a6a6" data-limit="700">This page. A private viewer of every case, reply and review is drawn from the same saved replies.</text>
-<text x="0" y="872" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#8f8f8f" letter-spacing="0.08em">WHERE EACH RUN IS KEPT</text>
+<text x="16" y="786" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff">This report</text>
+<text x="16" y="808" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#a6a6a6" data-limit="700">A private viewer with every case, reply, and review is built from the same saved replies.</text>
+<text x="0" y="872" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#8f8f8f" letter-spacing="0.08em">WHERE EACH RUN LIVES</text>
 <text x="0" y="902" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="220">Hosted on Kaggle</text>
-<text x="248" y="902" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="468">Local, through the proxy</text>
-<text x="496" y="902" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="716">Sandbox, run locally</text>
+<text x="248" y="902" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="468">Local, via the proxy</text>
+<text x="496" y="902" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="716">Sandbox, on my Mac</text>
 <path d="M0 918.5H716" stroke="#2e2e2e"/>
 <text x="0" y="942" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">Kaggle</text>
 <circle cx="6" cy="961.5" r="5" fill="#ffffff"/>
@@ -96,11 +96,11 @@
 <text x="20" y="983" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="220">on the task&#x27;s private page</text>
 <circle cx="254" cy="961.5" r="4.4" fill="none" stroke="#8f8f8f" stroke-width="1.25"/>
 <text x="268" y="966" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="468">No</text>
-<text x="268" y="983" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="468">only the spend is counted</text>
+<text x="268" y="983" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="468">only the spend is logged</text>
 <circle cx="502" cy="961.5" r="4.4" fill="none" stroke="#8f8f8f" stroke-width="1.25"/>
 <text x="516" y="966" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="716">No</text>
 <path d="M0 1002.5H716" stroke="#2e2e2e"/>
-<text x="0" y="1026" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">The author&#x27;s machine</text>
+<text x="0" y="1026" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">My Mac</text>
 <circle cx="6" cy="1045.5" r="5" fill="#ffffff"/>
 <text x="20" y="1050" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#f2f2f2" data-limit="220">Yes</text>
 <text x="20" y="1067" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="220">once downloaded</text>
@@ -109,13 +109,13 @@
 <circle cx="502" cy="1045.5" r="5" fill="#ffffff"/>
 <text x="516" y="1050" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#f2f2f2" data-limit="716">Yes</text>
 <path d="M0 1086.5H716" stroke="#2e2e2e"/>
-<text x="0" y="1110" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">A private GitHub repository</text>
+<text x="0" y="1110" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff">My private GitHub repo</text>
 <circle cx="6" cy="1129.5" r="5" fill="#ffffff"/>
 <text x="20" y="1134" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#f2f2f2" data-limit="220">Yes</text>
 <circle cx="254" cy="1129.5" r="5" fill="#ffffff"/>
 <text x="268" y="1134" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#f2f2f2" data-limit="468">Yes</text>
 <circle cx="502" cy="1129.5" r="4.4" fill="none" stroke="#8f8f8f" stroke-width="1.25"/>
 <text x="516" y="1134" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#a6a6a6" data-limit="716">No</text>
-<text x="516" y="1151" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="716">a transcript can hold a key</text>
+<text x="516" y="1151" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#8f8f8f" data-limit="716">transcripts can hold API keys</text>
 </g>
 </svg>
