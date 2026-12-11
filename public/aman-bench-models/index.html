@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="build" content="94c89410f228">
+<title>Aman Bench: model results</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0b0b; color: #a6a6a6; font: 400 16px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: #f2f2f2; text-underline-offset: 3px; text-decoration-color: #6b6b6b; }
+header.bar { display: flex; justify-content: space-between; gap: 16px; padding: 16px max(20px, calc((100% - 780px) / 2)); border-bottom: 1px solid #1f1f1f; font-size: 15px; color: #f2f2f2; }
+header.bar a { text-decoration: none; color: #a6a6a6; }
+main { max-width: 780px; margin: 0 auto; padding: 52px 20px 110px; }
+.kicker { font-size: 14px; color: #8f8f8f; margin-bottom: 14px; }
+h1 { margin: 0 0 18px; font-size: 40px; line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+.lede { margin: 0 0 8px; font-size: 18px; color: #c9c9c9; }
+h2 { margin: 56px 0 8px; font-size: 24px; font-weight: 400; color: #fff; }
+.sub { margin: 0 0 18px; font-size: 16px; }
+.card { padding: 22px 24px 18px; background: #1a1a1a; border: 1px solid #2b2b2b; border-radius: 16px; }
+.row { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) 52px 108px; column-gap: 16px; align-items: center; min-height: 38px; }
+.name { display: flex; align-items: baseline; gap: 10px; color: #f2f2f2; }
+.name i, .legend i { flex: none; width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.name i { transform: translateY(-1px); }
+.track { grid-column: 2; grid-row: 1; position: relative; height: 10px; border-radius: 5px; background: #2a2a2a; }
+.fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; }
+.range { position: absolute; top: 50%; height: 1px; background: #fff; }
+.range::before, .range::after { content: ""; position: absolute; top: -7px; width: 1px; height: 15px; background: #fff; }
+.range::after { right: 0; }
+.score { grid-column: 3; text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+.count { grid-column: 4; text-align: right; font-size: 14px; color: #8f8f8f; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #2b2b2b; font-size: 13px; color: #8f8f8f; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i.whisker { width: 22px; height: 1px; border-radius: 0; background: #fff; box-shadow: -1px 0 0 #fff, 0 0 0 #fff; position: relative; }
+.legend i.whisker::before, .legend i.whisker::after { content: ""; position: absolute; top: -5px; width: 1px; height: 11px; background: #fff; }
+.legend i.whisker::after { right: 0; }
+.note { margin: 14px 0 0; font-size: 14.5px; color: #8f8f8f; }
+ul { margin: 0; padding: 0 0 0 20px; }
+li { margin: 0 0 8px; }
+li b, p b { font-weight: 400; color: #f2f2f2; }
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid #1f1f1f; font-size: 13.5px; color: #6b6b6b; }
+@media (max-width: 640px) {
+  main { padding: 30px 18px 90px; }
+  h1 { font-size: 30px; }
+  .lede { font-size: 16.5px; }
+  h2 { margin-top: 44px; font-size: 21px; }
+  .card { padding: 16px 16px 14px; }
+  .row { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 6px; padding: 8px 0; }
+  .name { grid-column: 1; }
+  .score { grid-column: 2; grid-row: 1; }
+  .count { grid-column: 3; grid-row: 1; }
+  .track { grid-column: 1 / -1; grid-row: 2; height: 8px; }
+}
+</style>
+</head>
+<body>
+<header class="bar"><span>Aman Bench</span><a href="https://amank.ai/aman-bench">The full write-up</a></header>
+<main>
+<div class="kicker">Snapshot of December 10, 2026</div>
+<h1>How the newest AI models did on my own work</h1>
+<p class="lede">I test AI models on jobs I really hand to coding agents: picking up half-finished work, following instructions that change, and reporting what actually got done. The records in every test are made up, and every case has one exact right answer.</p>
+<p class="lede">This is where the newest models stand today. The numbers are small, so read the ranges, not just the bars.</p>
+
+<section>
+<h2>Doing the work</h2>
+<p class="sub">49 tries across 7 jobs. An agent gets a small computer and a job in two steps, and a checker inspects what it left behind. A try counts only when both steps came out right.</p>
+<div class="card"><div class="row"><div class="name"><i style="background:#199e70"></i><span>GPT-6.1 Sol</span></div><div class="score">86%</div><div class="count">6 of 7 tries</div><div class="track" title="likely range 49 to 97%"><div class="fill" style="width:85.7%;background:#199e70"></div><div class="range" style="left:48.7%;width:48.7%"></div></div></div>
+<div class="row"><div class="name"><i style="background:#199e70"></i><span>GPT-6.2 Astra</span></div><div class="score">57%</div><div class="count">12 of 21 tries</div><div class="track" title="likely range 37 to 76%"><div class="fill" style="width:57.1%;background:#199e70"></div><div class="range" style="left:36.5%;width:39.0%"></div></div></div>
+<div class="row"><div class="name"><i style="background:#199e70"></i><span>GPT-6.2 Sol</span></div><div class="score">52%</div><div class="count">11 of 21 tries</div><div class="track" title="likely range 32 to 72%"><div class="fill" style="width:52.4%;background:#199e70"></div><div class="range" style="left:32.4%;width:39.3%"></div></div></div><div class="legend"><span><i style="background:#199e70"></i>OpenAI</span><span><i class="whisker"></i>likely range</span></div></div>
+<p class="note">The white line on each bar is the likely range of the true score. Where two lines overlap, the two models are not reliably different, and that is the case here. The models did not all get the same number of tries. Only models that ran every job are shown; 1 more model ran some of them.</p>
+</section>
+<section>
+<h2>Answering harder cases</h2>
+<p class="sub">12 cases about recovering interrupted work, the set every model here has run. Each case gives the model a pile of records and asks what to do next. It passes only when every part of the answer is right.</p>
+<div class="card"><div class="row"><div class="name"><i style="background:#d95926"></i><span>Claude Opus 5.5</span></div><div class="score">100%</div><div class="count">12 of 12 cases</div><div class="track" title="likely range 76 to 100%"><div class="fill" style="width:100.0%;background:#d95926"></div><div class="range" style="left:75.7%;width:24.3%"></div></div></div>
+<div class="row"><div class="name"><i style="background:#199e70"></i><span>GPT-6.1 Sol</span></div><div class="score">100%</div><div class="count">12 of 12 cases</div><div class="track" title="likely range 76 to 100%"><div class="fill" style="width:100.0%;background:#199e70"></div><div class="range" style="left:75.7%;width:24.3%"></div></div></div>
+<div class="row"><div class="name"><i style="background:#199e70"></i><span>GPT-6.2 Sol</span></div><div class="score">100%</div><div class="count">12 of 12 cases</div><div class="track" title="likely range 76 to 100%"><div class="fill" style="width:100.0%;background:#199e70"></div><div class="range" style="left:75.7%;width:24.3%"></div></div></div>
+<div class="row"><div class="name"><i style="background:#3987e5"></i><span>Gemini 4 Neon</span></div><div class="score">100%</div><div class="count">12 of 12 cases</div><div class="track" title="likely range 76 to 100%"><div class="fill" style="width:100.0%;background:#3987e5"></div><div class="range" style="left:75.7%;width:24.3%"></div></div></div>
+<div class="row"><div class="name"><i style="background:#3987e5"></i><span>Gemini 3.8 Flash</span></div><div class="score">92%</div><div class="count">11 of 12 cases</div><div class="track" title="likely range 65 to 99%"><div class="fill" style="width:91.7%;background:#3987e5"></div><div class="range" style="left:64.6%;width:33.9%"></div></div></div>
+<div class="row"><div class="name"><i style="background:#199e70"></i><span>GPT-6.2 Astra</span></div><div class="score">83%</div><div class="count">10 of 12 cases</div><div class="track" title="likely range 55 to 95%"><div class="fill" style="width:83.3%;background:#199e70"></div><div class="range" style="left:55.2%;width:40.1%"></div></div></div>
+<div class="row"><div class="name"><i style="background:#3987e5"></i><span>Gemini 4 Argon</span></div><div class="score">83%</div><div class="count">10 of 12 cases</div><div class="track" title="likely range 55 to 95%"><div class="fill" style="width:83.3%;background:#3987e5"></div><div class="range" style="left:55.2%;width:40.1%"></div></div></div>
+<div class="row"><div class="name"><i style="background:#d95926"></i><span>Claude Sonnet 5</span></div><div class="score">17%</div><div class="count">2 of 12 cases</div><div class="track" title="likely range 5 to 45%"><div class="fill" style="width:16.7%;background:#d95926"></div><div class="range" style="left:4.7%;width:40.1%"></div></div></div><div class="legend"><span><i style="background:#3987e5"></i>Google</span><span><i style="background:#d95926"></i>Anthropic</span><span><i style="background:#199e70"></i>OpenAI</span><span><i class="whisker"></i>likely range</span></div></div>
+<p class="note">12 cases is few, so the ranges are wide: a model one or two cases behind is not clearly worse. Claude Sonnet 5's misses are one mistake repeated: it sends an email where the right move is to check first whether that email already went out. 2 more sets of harder cases were revised recently and are being rerun, so they are not shown.</p>
+</section>
+<section>
+<h2>What is left out</h2>
+<ul>
+<li><b>The easier cases.</b> 4 of the 7 models that ran them pass every one, so they no longer tell these models apart.</li>
+<li><b>Older models.</b> Only models released in the last 6 months are shown.</li>
+<li><b>Anything not yet comparable.</b> A model appears in a chart only if it ran everything that chart covers.</li>
+</ul>
+</section>
+<section>
+<h2>How to read it</h2>
+<p class="sub">These are small tests built from one person’s work. They tell me which model I would trust with my own jobs. They do not say which model is best in general.</p>
+</section>
+<footer>Aman Bench · a personal benchmark · this page is a snapshot and may be taken down</footer>
+</main>
+</body>
+</html>
