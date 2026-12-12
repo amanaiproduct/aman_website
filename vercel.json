@@ -3,6 +3,7 @@
     { "source": "/weekly/jev", "destination": "/weekly/jev/index.html", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/aman-bench-how", "destination": "/aman-bench-how/index.html" },
     { "source": "/aman-bench-models", "destination": "/aman-bench-models/index.html" },
     { "source": "/aman-bench", "destination": "/aman-bench/index.html" },
     { "source": "/weekly", "destination": "/weekly/index.html" },

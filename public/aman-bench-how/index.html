@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="build" content="eef4054697df">
+<title>Aman Bench: how it works</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0b0b; color: #a6a6a6; font: 400 16px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: #f2f2f2; text-underline-offset: 3px; text-decoration-color: #6b6b6b; }
+header.bar { display: flex; justify-content: space-between; gap: 16px; padding: 16px max(20px, calc((100% - 780px) / 2)); border-bottom: 1px solid #1f1f1f; font-size: 15px; color: #f2f2f2; }
+header.bar a { text-decoration: none; color: #a6a6a6; }
+main { max-width: 780px; margin: 0 auto; padding: 52px 20px 110px; }
+.kicker { font-size: 14px; color: #8f8f8f; margin-bottom: 14px; }
+h1 { margin: 0 0 18px; font-size: 40px; line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+.lede { margin: 0 0 8px; font-size: 18px; color: #c9c9c9; }
+h2 { margin: 56px 0 8px; font-size: 24px; font-weight: 400; color: #fff; }
+.sub { margin: 0 0 18px; font-size: 16px; }
+ol.loop { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+ol.loop li { display: grid; grid-template-columns: 80px minmax(0, 1fr); column-gap: 16px; padding: 16px 18px; background: #1a1a1a; border: 1px solid #2b2b2b; border-radius: 14px; }
+ol.loop .step { grid-row: 1 / span 2; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #8f8f8f; padding-top: 2px; }
+ol.loop b { font-weight: 400; color: #fff; }
+ol.loop .text { font-size: 15px; }
+figure { margin: 0; padding: 20px 16px; max-width: 520px; background: #1a1a1a; border: 1px solid #2b2b2b; border-radius: 16px; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 14px; font-size: 14px; color: #a6a6a6; }
+dl { margin: 0; }
+dt { margin-top: 14px; color: #f2f2f2; }
+dd { margin: 2px 0 0; }
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid #1f1f1f; font-size: 13.5px; color: #6b6b6b; }
+@media (max-width: 640px) {
+  main { padding: 30px 18px 90px; }
+  h1 { font-size: 30px; }
+  .lede { font-size: 16.5px; }
+  h2 { margin-top: 44px; font-size: 21px; }
+  ol.loop li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  ol.loop .step { grid-row: auto; }
+  figure { padding: 12px 4px; border-radius: 12px; }
+  figcaption { padding: 0 8px; }
+}
+</style>
+</head>
+<body>
+<header class="bar"><span>Aman Bench</span><a href="https://amank.ai/aman-bench">The full write-up</a></header>
+<main>
+<div class="kicker">How it works</div>
+<h1>A test of AI agents, built from my own work</h1>
+<p class="lede">Public tests tell you how models do on other people’s problems. This one tells me which model to trust with the jobs I actually hand off, and where it still gets them wrong.</p>
+<p class="lede">It is only worth reading if two things hold: the right answers are my right answers, and the tasks are hard enough to tell models apart.</p>
+<section>
+<h2>The loop</h2>
+<ol class="loop">
+<li><span class="step">Build</span><b>Turn real work into a task</b><span class="text">A job I gave an agent becomes cases with one right answer, and a checker that marks a model’s reply. The records in every scored case are made up.</span></li>
+<li><span class="step">Review</span><b>Make the rules mine</b><span class="text">Each task rests on a few rules, such as when a week starts. I answer them as multiple choice. Where my answer differs from the task, the task is wrong.</span></li>
+<li><span class="step">Run</span><b>Run the models</b><span class="text">Each model is meant to answer every case. Question-and-answer runs go through Kaggle and come out of a small daily allowance; sandbox runs and most skill evals use my own OpenAI and Gemini keys.</span></li>
+<li><span class="step">Read</span><b>Read the scores</b><span class="text">A task with a rule I would change is left out of my leaderboard until it is fixed. When the top models all pass a task, it is too easy to tell them apart.</span></li>
+<li><span class="step">Act</span><b>Fix and harden</b><span class="text">Change the rules I disagreed with, and add harder tasks when the top models tie. Then run again.</span></li>
+</ol>
+</section>
+<section>
+<h2>How it fits together</h2>
+<p class="sub">Partly on Kaggle (Google’s data-science site, which runs benchmarks and lends access to models): Kaggle runs the question-and-answer tasks itself and lends Claude to some skill evals. The sandbox tasks and most skill evals call OpenAI and Gemini with my own keys, and everything else runs on my Mac.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 792" width="360" height="792" role="img" aria-labelledby="t d">
+<title id="t">How Aman Bench fits together</title>
+<desc id="d">Everything lives in one folder. Kaggle runs the Q&amp;A tasks and lends Claude to some skill evals; the sandbox tasks and most skill evals call OpenAI and Gemini with my own keys, and the rest runs on my Mac. Results come back to the folder, and every page is built from it.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker></defs>
+<text x="28" y="14" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#8a8a8a" text-anchor="start" letter-spacing="0.88">WHAT GOES IN</text>
+<rect x="28" y="22" width="156" height="44" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="38" y="40" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="136">My agent chats</text>
+<text x="38" y="56" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="136">saved privately</text>
+<rect x="196" y="22" width="156" height="44" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="206" y="40" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="136">My answers</text>
+<text x="206" y="56" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="136">by multiple choice</text>
+<polyline points="106,66 106,108" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="112" y="92" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start">weekly scan</text>
+<polyline points="274,66 274,108" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="280" y="92" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start">the rules</text>
+<rect x="28" y="110" width="324" height="192" rx="12" fill="#1a1a1a" stroke="#f2f2f2"/>
+<text x="40" y="132" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="start">Aman Bench</text>
+<text x="40" y="148" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="300">one folder on my Mac</text>
+<rect x="40" y="160" width="146" height="28" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="113.0" y="178.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" data-limit="134">Q&amp;A tasks</text>
+<rect x="198" y="160" width="146" height="28" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="271.0" y="178.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" data-limit="134">Sandbox tasks</text>
+<rect x="40" y="194" width="146" height="28" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="113.0" y="212.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" data-limit="134">Local Mac task</text>
+<rect x="198" y="194" width="146" height="28" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="271.0" y="212.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" data-limit="134">Skill evals</text>
+<rect x="40" y="228" width="146" height="28" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="113.0" y="246.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" data-limit="134">EditBench: building</text>
+<rect x="198" y="228" width="146" height="28" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="271.0" y="246.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" data-limit="134">Eval ideas: queued</text>
+<rect x="40" y="262" width="146" height="28" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="113.0" y="280.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" data-limit="134">Rules for each task</text>
+<rect x="198" y="262" width="146" height="28" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="271.0" y="280.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" data-limit="134">Results of every run</text>
+<text x="28" y="338" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#8a8a8a" text-anchor="start" letter-spacing="0.88">WHERE IT RUNS</text>
+<polyline points="236,302 236,344" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="230" y="326" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="end">cases out</text>
+<polyline points="272,344 272,304" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="278" y="326" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start">results back</text>
+<rect x="28" y="346" width="324" height="44" rx="8" fill="#0f1a2c" stroke="#2c5aa0"/>
+<text x="38" y="364" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="304">Kaggle, hosted</text>
+<text x="38" y="380" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="304">Kaggle runs each model on the Q&amp;A tasks (daily allowance)</text>
+<rect x="28" y="396" width="324" height="44" rx="8" fill="#0f1a2c" stroke="#2c5aa0"/>
+<text x="38" y="414" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="304">Kaggle model proxy</text>
+<text x="38" y="430" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="304">reaches Claude for some skill evals</text>
+<rect x="28" y="446" width="324" height="58" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="38" y="464" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="304">My Mac</text>
+<text x="38" y="480" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="304">a VM holds each sandbox task’s small computer;</text>
+<text x="38" y="494" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="304">Codex runs the local task and, with Claude Code, EditBench</text>
+<rect x="28" y="510" width="324" height="44" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="38" y="528" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="304">My own API keys</text>
+<text x="38" y="544" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="304">OpenAI and Gemini, for sandbox tasks and most skill evals</text>
+<text x="28" y="582" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#8a8a8a" text-anchor="start" letter-spacing="0.88">WHERE IT IS SEEN · BUILT FROM THE FOLDER</text>
+<polyline points="28,206 12,206 12,689 26,689" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="28" y="592" width="324" height="44" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="38" y="610" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="304">A private viewer</text>
+<text x="38" y="626" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="304">only on my own devices</text>
+<rect x="28" y="642" width="324" height="44" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="38" y="660" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="304">Public pages, like this one</text>
+<text x="38" y="676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="304">snapshots I publish and can take down</text>
+<rect x="28" y="692" width="324" height="44" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="38" y="710" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="304">A private GitHub backup</text>
+<text x="38" y="726" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="304">every few minutes</text>
+<rect x="28" y="742" width="324" height="44" rx="8" fill="#151515" stroke="#2b2b2b"/>
+<text x="38" y="760" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" data-limit="304">A private online copy</text>
+<text x="38" y="776" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a6a6a6" text-anchor="start" data-limit="304">behind a sign-in; redeployed with each rebuild</text>
+</svg>
+<figcaption>Results come back to the folder, and every page is built from it. Kaggle’s parts are in blue.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Words used here</h2>
+<dl>
+<dt>Case.</dt><dd>One made-up situation with one right answer. A model passes a case only if every decision in its reply matches.</dd>
+<dt>Rule.</dt><dd>A choice the right answers depend on. My choice, not the model’s.</dd>
+<dt>Original and harder cases.</dt><dd>The same task at two difficulties. Harder cases have more records pulling against each other.</dd>
+<dt>Sandbox task.</dt><dd>The agent gets a small computer and works for two turns; a checker inspects what it left behind.</dd>
+<dt>Set aside.</dt><dd>A task with a rule I would change. It is left out of my leaderboard until the rule is fixed.</dd>
+<dt>Likely range.</dt><dd>With few cases a score is rough. The range shows where the true score probably sits.</dd>
+</dl>
+</section>
+<footer>Aman Bench · a personal benchmark · this page is a snapshot and may be taken down</footer>
+</main>
+</body>
+</html>
