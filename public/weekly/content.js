@@ -2,6 +2,29 @@ const readingThemes = Object.freeze(["agents","evals","security","research","pro
 
 const weeklyIssues = [
   {
+    "id": "2026-12-13",
+    "shortLabel": "Dec 13–19",
+    "dateRange": "December 13–19, 2026",
+    "updated": "Updated December 15",
+    "entries": [
+      {
+        "title": "Sell a working demo for one repeating problem, not 'AI'",
+        "themes": ["product","agents"],
+        "summary": "A viral playbook argues that early AI adopters can capture value before prices fall by selling practical setups—phone receptionists, workflow automations, niche tools, content, prompt kits, team workshops, or internal AI ops—to small businesses that have not adopted AI yet. Its strongest tactic is leading with a narrow working demo aimed at one daily pain point and pitching the business result instead of the technology. Note that the post's income ranges, 7-to-60-day timelines, and named success stories are unverified illustrations rather than documented case studies, and every section promotes copy-paste prompts for Grok Bot.",
+        "application": "For any workshop, tool, or workflow kit you pitch next, skip the broad AI overview: build one two-minute demo solving a single weekly annoyance for one narrow group, and test whether real buyers care before expanding it.",
+        "url": "https://x.com/DotComParker/status/2132534797230829933",
+        "handle": "@DotComParker",
+        "published": "December 14, 2026",
+        "related": [
+          {
+            "label": "We're in the middle of the AI gold rush — full X article",
+            "url": "https://x.com/i/article/2132534387262754817"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-06",
     "shortLabel": "Dec 6–12",
     "dateRange": "December 6–12, 2026",
