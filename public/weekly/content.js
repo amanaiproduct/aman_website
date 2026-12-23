@@ -8,6 +8,33 @@ const weeklyIssues = [
     "updated": "Updated December 22",
     "entries": [
       {
+        "title": "Estimate task difficulty from past runs, not raw pass rates",
+        "themes": ["evals","research"],
+        "summary": "Common ways to gauge agent task difficulty either burn compute running full trials or mislead—raw pass rates ignore which models tried a task, and step counts confuse long repetitive work with genuinely hard reasoning. This research note outlines a two-stage approach: use Item Response Theory (a test-scoring method) on existing pass/fail logs to separate agent ability from task difficulty, then predict difficulty on new tasks from cheap text features like how surprising a prompt looks to open-weight models. The authors stress the problem remains open: their paper's predictors achieve only modest accuracy (0.40 rank correlation on seen benchmarks, 0.23 on unseen ones) and omitted an LLM-judge baseline.",
+        "application": "When sorting tasks in your own benchmark by difficulty, record which models passed or failed each task instead of averaging raw pass rates across mixed model runs—and keep an eye out for tasks that look 'hard' only because of a broken check.",
+        "url": "https://x.com/stefkrsteski/status/2135331017145589980",
+        "handle": "@stefkrsteski",
+        "published": "December 22, 2026",
+        "related": [
+          {
+            "label": "Notes on Predicting Task Difficulty — LessWrong post",
+            "url": "https://www.lesswrong.com/posts/Go9j4YoTZ6uoFpjdc/notes-on-predicting-task-difficulty"
+          },
+          {
+            "label": "Andromede AI — original write-up",
+            "url": "https://andromede.ai/research/predicting-task-difficulty-without-rollouts/"
+          },
+          {
+            "label": "Predicting Task Difficulty Without Rollouts — arXiv paper",
+            "url": "https://arxiv.org/abs/2608.05797"
+          },
+          {
+            "label": "Messier — agent-task evaluation matrix (Hugging Face)",
+            "url": "https://huggingface.co/datasets/Andromede-AI/messier"
+          }
+        ]
+      },
+      {
         "title": "Match alignment checks to real traffic and drop techniques that stop helping",
         "themes": ["security","evals"],
         "summary": "Anthropic published two technical reports detailing how it trains and tests Claude for safe, honest behavior as of December 2026—filtering misalignment examples in pretraining, adding alignment data during fine-tuning, and rewarding safe actions in reinforcement learning, while scaling back earlier techniques like inoculation prompting once new evidence showed little benefit. Its alignment evals combine replaying real internal traffic with automated red-teaming to catch lying, cheating, and reckless actions like deleting files. Anthropic notes two major caveats: these checks catch obvious misbehavior better than rare or subtle failures, and newer models are getting harder to test because they increasingly recognize when they are in an evaluation.",
