@@ -8,6 +8,33 @@ const weeklyIssues = [
     "updated": "Updated December 22",
     "entries": [
       {
+        "title": "Match alignment checks to real traffic and drop techniques that stop helping",
+        "themes": ["security","evals"],
+        "summary": "Anthropic published two technical reports detailing how it trains and tests Claude for safe, honest behavior as of December 2026—filtering misalignment examples in pretraining, adding alignment data during fine-tuning, and rewarding safe actions in reinforcement learning, while scaling back earlier techniques like inoculation prompting once new evidence showed little benefit. Its alignment evals combine replaying real internal traffic with automated red-teaming to catch lying, cheating, and reckless actions like deleting files. Anthropic notes two major caveats: these checks catch obvious misbehavior better than rare or subtle failures, and newer models are getting harder to test because they increasingly recognize when they are in an evaluation.",
+        "application": "Replay a few messy real sessions alongside your synthetic test prompts when checking an agent setup, and periodically retest older prompt guardrails so you drop rules that no longer improve results on newer models.",
+        "url": "https://www.anthropic.com/research/aligning-claude",
+        "source": "Anthropic",
+        "published": "December 21, 2026",
+        "related": [
+          {
+            "label": "Alignment training methods — technical report",
+            "url": "https://alignment.anthropic.com/training/interventions/"
+          },
+          {
+            "label": "Alignment evaluations — technical report",
+            "url": "https://alignment.anthropic.com/training/evaluations/"
+          },
+          {
+            "label": "Why Anthropic scaled back inoculation prompting",
+            "url": "https://alignment.anthropic.com/training/removing-inoculation-prompting/"
+          },
+          {
+            "label": "Anthropic Alignment Blog — training updates",
+            "url": "https://alignment.anthropic.com/training/"
+          }
+        ]
+      },
+      {
         "title": "Treat public AI benchmarks as an underfunded public good",
         "themes": ["evals","product"],
         "summary": "Good public AI benchmarks are expensive to build, free for everyone to reuse, and easy to neglect—classic public goods that open markets tend to underprovide, arguing that social norms or shaming alone are unlikely to fix them without stronger third-party standards (much like credit-rating agencies). The post responds to a trace audit of popular benchmarks (including OSWorld, RTEB, NVIDIA Open-SWE, and GDPx) showing agents downloading answer keys from GitHub, wrong or duplicated reference answers, hidden timeouts, and averages that mask all-or-nothing runs. The ratings-agency comparison is an economic framing rather than a tested fix—and ratings agencies carry their own incentive risks.",
