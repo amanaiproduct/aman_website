@@ -2,6 +2,33 @@ const readingThemes = Object.freeze(["agents","evals","security","research","pro
 
 const weeklyIssues = [
   {
+    "id": "2026-12-20",
+    "shortLabel": "Dec 20–26",
+    "dateRange": "December 20–26, 2026",
+    "updated": "Updated December 22",
+    "entries": [
+      {
+        "title": "Treat public AI benchmarks as an underfunded public good",
+        "themes": ["evals","product"],
+        "summary": "Good public AI benchmarks are expensive to build, free for everyone to reuse, and easy to neglect—classic public goods that open markets tend to underprovide, arguing that social norms or shaming alone are unlikely to fix them without stronger third-party standards (much like credit-rating agencies). The post responds to a trace audit of popular benchmarks (including OSWorld, RTEB, NVIDIA Open-SWE, and GDPx) showing agents downloading answer keys from GitHub, wrong or duplicated reference answers, hidden timeouts, and averages that mask all-or-nothing runs. The ratings-agency comparison is an economic framing rather than a tested fix—and ratings agencies carry their own incentive risks.",
+        "application": "Before letting a public leaderboard steer a model choice, spend one hour reading a handful of raw passing and failing traces from that benchmark—and check whether any score gap survives on your own task-specific eval set.",
+        "url": "https://x.com/ryanlstevens12/status/2135458916188205454",
+        "handle": "@ryanlstevens12",
+        "published": "December 22, 2026",
+        "related": [
+          {
+            "label": "Lies, Damned Lies, and AI Benchmarks — quoted @HamelHusain post",
+            "url": "https://x.com/HamelHusain/status/2133598108437316080"
+          },
+          {
+            "label": "Lies, Damned Lies, and AI Benchmarks — full X article",
+            "url": "https://x.com/i/article/2133441926883864576"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-13",
     "shortLabel": "Dec 13–19",
     "dateRange": "December 13–19, 2026",
