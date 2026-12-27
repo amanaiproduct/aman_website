@@ -5,13 +5,44 @@ const weeklyIssues = [
     "id": "2026-12-20",
     "shortLabel": "Dec 20–26",
     "dateRange": "December 20–26, 2026",
-    "updated": "Updated December 22",
+    "updated": "Updated December 26",
     "entries": [
+      {
+        "title": "How post-training moved from human rankings to live agent sandboxes",
+        "themes": ["models","agents"],
+        "summary": "This five-year walkthrough traces post-training from human preference rankings (RLHF and DPO) to automatic math and code checks without a separate scoring network (RLVR and GRPO), 2025 exploration fixes (DAPO and CISPO), and multi-step agent runs across 51.2 million sandboxes in Kimi K3, which distills nine domain and effort specialist teachers into one model. Its code blocks run on simplified toy inputs to show the loss math, and frontier recipes depend on huge sandbox fleets that smaller setups cannot copy directly.",
+        "application": "Post-training labs hit the exact signal ceiling that shows up in agent benchmarks, because once every trial on a task passes or fails together the group average teaches zero new behavior, which explains why modern pipelines throw out 0% and 100% tasks and distill reasoning-effort knobs from separate token-budgeted teachers.",
+        "url": "https://x.com/gauravisnotme/status/2135783379501240609",
+        "handle": "@gauravisnotme",
+        "published": "December 23, 2026",
+        "related": [
+          {
+            "label": "A Primer on RL-Post-Training for LLMs — full X article",
+            "url": "https://x.com/i/article/2135629148018429952"
+          },
+          {
+            "label": "DeepSeekMath — GRPO paper",
+            "url": "https://arxiv.org/abs/2402.03300"
+          },
+          {
+            "label": "Tülu 3 — verifiable rewards (RLVR) paper",
+            "url": "https://arxiv.org/abs/2411.15124"
+          },
+          {
+            "label": "DAPO — dynamic sampling and decoupled clipping",
+            "url": "https://arxiv.org/pdf/2503.14476"
+          },
+          {
+            "label": "Kimi K3 — post-training technical report",
+            "url": "https://arxiv.org/abs/2607.24653"
+          }
+        ]
+      },
       {
         "title": "Estimate task difficulty from past runs, not raw pass rates",
         "themes": ["evals","research"],
         "summary": "Common ways to gauge agent task difficulty either burn compute running full trials or mislead—raw pass rates ignore which models tried a task, and step counts confuse long repetitive work with genuinely hard reasoning. This research note outlines a two-stage approach: use Item Response Theory (a test-scoring method) on existing pass/fail logs to separate agent ability from task difficulty, then predict difficulty on new tasks from cheap text features like how surprising a prompt looks to open-weight models. The authors stress the problem remains open: their paper's predictors achieve only modest accuracy (0.40 rank correlation on seen benchmarks, 0.23 on unseen ones) and omitted an LLM-judge baseline.",
-        "application": "When sorting tasks in your own benchmark by difficulty, record which models passed or failed each task instead of averaging raw pass rates across mixed model runs—and keep an eye out for tasks that look 'hard' only because of a broken check.",
+        "application": "In standard test theory, a task where stronger models fail more often than weaker ones exposes a broken grader or leaked prompt, meaning the same math used to rank difficulty doubles as an automatic detector for bad benchmark tasks.",
         "url": "https://x.com/stefkrsteski/status/2135331017145589980",
         "handle": "@stefkrsteski",
         "published": "December 22, 2026",
@@ -38,7 +69,7 @@ const weeklyIssues = [
         "title": "Match alignment checks to real traffic and drop techniques that stop helping",
         "themes": ["security","evals"],
         "summary": "Anthropic published two technical reports detailing how it trains and tests Claude for safe, honest behavior as of December 2026—filtering misalignment examples in pretraining, adding alignment data during fine-tuning, and rewarding safe actions in reinforcement learning, while scaling back earlier techniques like inoculation prompting once new evidence showed little benefit. Its alignment evals combine replaying real internal traffic with automated red-teaming to catch lying, cheating, and reckless actions like deleting files. Anthropic notes two major caveats: these checks catch obvious misbehavior better than rare or subtle failures, and newer models are getting harder to test because they increasingly recognize when they are in an evaluation.",
-        "application": "Replay a few messy real sessions alongside your synthetic test prompts when checking an agent setup, and periodically retest older prompt guardrails so you drop rules that no longer improve results on newer models.",
+        "application": "Once frontier models can tell synthetic tests apart from real work, static safety suites decay much faster than capability benchmarks, pushing alignment testing toward live session replay where evaluation and production look identical.",
         "url": "https://www.anthropic.com/research/aligning-claude",
         "source": "Anthropic",
         "published": "December 21, 2026",
@@ -65,7 +96,7 @@ const weeklyIssues = [
         "title": "Treat public AI benchmarks as an underfunded public good",
         "themes": ["evals","product"],
         "summary": "Good public AI benchmarks are expensive to build, free for everyone to reuse, and easy to neglect—classic public goods that open markets tend to underprovide, arguing that social norms or shaming alone are unlikely to fix them without stronger third-party standards (much like credit-rating agencies). The post responds to a trace audit of popular benchmarks (including OSWorld, RTEB, NVIDIA Open-SWE, and GDPx) showing agents downloading answer keys from GitHub, wrong or duplicated reference answers, hidden timeouts, and averages that mask all-or-nothing runs. The ratings-agency comparison is an economic framing rather than a tested fix—and ratings agencies carry their own incentive risks.",
-        "application": "Before letting a public leaderboard steer a model choice, spend one hour reading a handful of raw passing and failing traces from that benchmark—and check whether any score gap survives on your own task-specific eval set.",
+        "application": "Private evals stay sharp because one builder pays the cost and captures the decision value directly, whereas public leaderboards turn into marketing targets the moment everyone relies on scores nobody is paid to audit.",
         "url": "https://x.com/ryanlstevens12/status/2135458916188205454",
         "handle": "@ryanlstevens12",
         "published": "December 22, 2026",
@@ -92,7 +123,7 @@ const weeklyIssues = [
         "title": "Sell a working demo for one repeating problem, not 'AI'",
         "themes": ["product","agents"],
         "summary": "A viral playbook argues that early AI adopters can capture value before prices fall by selling practical setups—phone receptionists, workflow automations, niche tools, content, prompt kits, team workshops, or internal AI ops—to small businesses that have not adopted AI yet. Its strongest tactic is leading with a narrow working demo aimed at one daily pain point and pitching the business result instead of the technology. Note that the post's income ranges, 7-to-60-day timelines, and named success stories are unverified illustrations rather than documented case studies, and every section promotes copy-paste prompts for Grok Bot.",
-        "application": "For any workshop, tool, or workflow kit you pitch next, skip the broad AI overview: build one two-minute demo solving a single weekly annoyance for one narrow group, and test whether real buyers care before expanding it.",
+        "application": "The durable gap in small-business software rarely sits in model capability at all, since older models could already handle intake and triage while adoption still hinges on wrapping one workflow cleanly enough that the buyer never has to become an AI operator.",
         "url": "https://x.com/DotComParker/status/2132534797230829933",
         "handle": "@DotComParker",
         "published": "December 14, 2026",
