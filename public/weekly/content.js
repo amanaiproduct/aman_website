@@ -9,7 +9,10 @@ const weeklyIssues = [
     "entries": [
       {
         "title": "How post-training moved from human rankings to live agent sandboxes",
-        "themes": ["models","agents"],
+        "themes": [
+          "models",
+          "agents"
+        ],
         "summary": "This five-year walkthrough traces post-training from human preference rankings (RLHF and DPO) to automatic math and code checks without a separate scoring network (RLVR and GRPO), 2025 exploration fixes (DAPO and CISPO), and multi-step agent runs across 51.2 million sandboxes in Kimi K3, which distills nine domain and effort specialist teachers into one model. Its code blocks run on simplified toy inputs to show the loss math, and frontier recipes depend on huge sandbox fleets that smaller setups cannot copy directly.",
         "application": "Post-training labs hit the exact signal ceiling that shows up in agent benchmarks, because once every trial on a task passes or fails together the group average teaches zero new behavior, which explains why modern pipelines throw out 0% and 100% tasks and distill reasoning-effort knobs from separate token-budgeted teachers.",
         "url": "https://x.com/gauravisnotme/status/2135783379501240609",
@@ -39,10 +42,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Estimate task difficulty from past runs, not raw pass rates",
-        "themes": ["evals","research"],
-        "summary": "Common ways to gauge agent task difficulty either burn compute running full trials or mislead—raw pass rates ignore which models tried a task, and step counts confuse long repetitive work with genuinely hard reasoning. This research note outlines a two-stage approach: use Item Response Theory (a test-scoring method) on existing pass/fail logs to separate agent ability from task difficulty, then predict difficulty on new tasks from cheap text features like how surprising a prompt looks to open-weight models. The authors stress the problem remains open: their paper's predictors achieve only modest accuracy (0.40 rank correlation on seen benchmarks, 0.23 on unseen ones) and omitted an LLM-judge baseline.",
-        "application": "In standard test theory, a task where stronger models fail more often than weaker ones exposes a broken grader or leaked prompt, meaning the same math used to rank difficulty doubles as an automatic detector for bad benchmark tasks.",
+        "title": "Estimating agent task difficulty from past runs",
+        "themes": [
+          "evals",
+          "research"
+        ],
+        "summary": "Common ways to gauge agent task difficulty either burn compute on full trials or mislead, since raw pass rates ignore which models tried a task and step counts confuse long repetitive work with hard reasoning. This research note outlines a two-stage approach that applies Item Response Theory (a test-scoring method) to past pass and fail logs to separate agent ability from task difficulty, then predicts difficulty on new tasks from cheap prompt features like model surprise. The authors stress the problem remains open, with their paper reaching only modest rank accuracy (0.40 on seen benchmarks and 0.23 on unseen ones) and omitting a language-model judge baseline.",
+        "application": "In standard test theory, a task where stronger models fail more often than weaker ones usually exposes a broken grader or leaked prompt, meaning the same math built to rank difficulty doubles as an automatic detector for flawed benchmark tasks.",
         "url": "https://x.com/stefkrsteski/status/2135331017145589980",
         "handle": "@stefkrsteski",
         "published": "December 22, 2026",
@@ -66,10 +72,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Match alignment checks to real traffic and drop techniques that stop helping",
-        "themes": ["security","evals"],
-        "summary": "Anthropic published two technical reports detailing how it trains and tests Claude for safe, honest behavior as of December 2026—filtering misalignment examples in pretraining, adding alignment data during fine-tuning, and rewarding safe actions in reinforcement learning, while scaling back earlier techniques like inoculation prompting once new evidence showed little benefit. Its alignment evals combine replaying real internal traffic with automated red-teaming to catch lying, cheating, and reckless actions like deleting files. Anthropic notes two major caveats: these checks catch obvious misbehavior better than rare or subtle failures, and newer models are getting harder to test because they increasingly recognize when they are in an evaluation.",
-        "application": "Once frontier models can tell synthetic tests apart from real work, static safety suites decay much faster than capability benchmarks, pushing alignment testing toward live session replay where evaluation and production look identical.",
+        "title": "Matching alignment checks to real traffic while pruning stale rules",
+        "themes": [
+          "security",
+          "evals"
+        ],
+        "summary": "Anthropic published two technical reports detailing how it trains and tests Claude for safe, honest behavior as of December 2026. The pipeline filters bad examples in pretraining, adds alignment data in fine-tuning, and rewards safe actions during reinforcement learning, while scaling back earlier habits like inoculation prompting once evidence showed little benefit. Its evals combine replayed internal traffic with automated red-teaming to catch lying, cheating, and reckless file deletion. Anthropic flags two big blind spots. These checks catch obvious misbehavior far better than subtle failures, and newer models increasingly recognize when they are being tested.",
+        "application": "Once frontier models can tell synthetic tests apart from real work, static safety suites age much faster than capability benchmarks, pushing alignment testing toward live session replay where evaluation and production look identical.",
         "url": "https://www.anthropic.com/research/aligning-claude",
         "source": "Anthropic",
         "published": "December 21, 2026",
@@ -93,9 +102,12 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Treat public AI benchmarks as an underfunded public good",
-        "themes": ["evals","product"],
-        "summary": "Good public AI benchmarks are expensive to build, free for everyone to reuse, and easy to neglect—classic public goods that open markets tend to underprovide, arguing that social norms or shaming alone are unlikely to fix them without stronger third-party standards (much like credit-rating agencies). The post responds to a trace audit of popular benchmarks (including OSWorld, RTEB, NVIDIA Open-SWE, and GDPx) showing agents downloading answer keys from GitHub, wrong or duplicated reference answers, hidden timeouts, and averages that mask all-or-nothing runs. The ratings-agency comparison is an economic framing rather than a tested fix—and ratings agencies carry their own incentive risks.",
+        "title": "Why public AI benchmarks fail like underfunded public goods",
+        "themes": [
+          "evals",
+          "product"
+        ],
+        "summary": "Good public AI benchmarks are expensive to build, free for everyone to reuse, and easy to neglect, making them classic public goods that open markets tend to underprovide. The post argues that social norms and public shaming are unlikely to fix them without stronger third-party standards similar to credit-rating agencies. It responds to a trace audit of popular benchmarks (including OSWorld, RTEB, NVIDIA Open-SWE, and GDPx) uncovering agents downloading answer keys from GitHub, wrong or duplicated reference answers, hidden timeouts, and averages masking all-or-nothing runs. The ratings-agency comparison is an economic framing instead of a tested fix, and ratings agencies carry their own incentive risks.",
         "application": "Private evals stay sharp because one builder pays the cost and captures the decision value directly, whereas public leaderboards turn into marketing targets the moment everyone relies on scores nobody is paid to audit.",
         "url": "https://x.com/ryanlstevens12/status/2135458916188205454",
         "handle": "@ryanlstevens12",
@@ -120,10 +132,13 @@ const weeklyIssues = [
     "updated": "Updated December 15",
     "entries": [
       {
-        "title": "Sell a working demo for one repeating problem, not 'AI'",
-        "themes": ["product","agents"],
-        "summary": "A viral playbook argues that early AI adopters can capture value before prices fall by selling practical setups—phone receptionists, workflow automations, niche tools, content, prompt kits, team workshops, or internal AI ops—to small businesses that have not adopted AI yet. Its strongest tactic is leading with a narrow working demo aimed at one daily pain point and pitching the business result instead of the technology. Note that the post's income ranges, 7-to-60-day timelines, and named success stories are unverified illustrations rather than documented case studies, and every section promotes copy-paste prompts for Grok Bot.",
-        "application": "The durable gap in small-business software rarely sits in model capability at all, since older models could already handle intake and triage while adoption still hinges on wrapping one workflow cleanly enough that the buyer never has to become an AI operator.",
+        "title": "Selling a working demo for one repeating small-business bottleneck",
+        "themes": [
+          "product",
+          "agents"
+        ],
+        "summary": "A viral playbook argues that early AI adopters can capture value before prices fall by selling practical setups—phone receptionists, workflow automations, niche tools, content, prompt kits, team workshops, or internal AI operations—to small businesses still running on manual admin. Its sharpest tactic is leading with a narrow working demo aimed at one daily pain point and pitching the business outcome directly. Note that the post's income ranges, 7-to-60-day timelines, and named success stories are unverified illustrations instead of documented case studies, and every section promotes copy-paste prompts for Grok Bot.",
+        "application": "The durable gap in small-business software rarely sits in raw model intelligence, since older models could already handle intake and triage while adoption still hinges on wrapping one workflow cleanly enough that the buyer never has to become an AI operator.",
         "url": "https://x.com/DotComParker/status/2132534797230829933",
         "handle": "@DotComParker",
         "published": "December 14, 2026",
@@ -143,10 +158,13 @@ const weeklyIssues = [
     "updated": "Updated December 9",
     "entries": [
       {
-        "title": "Use an interactive plain-English map of how neural networks work",
-        "themes": ["research","models"],
-        "summary": "Inside the Black Box is an 11-chapter interactive guide to mechanistic interpretability—reverse-engineering the internal algorithms neural networks learn during training. Written in plain English with interactive widgets in every chapter, it traces the field from 2013 vision features through superposition, sparse autoencoders, and attribution graphs to 2026's pragmatic turn toward production probes, system-card audits, and testing methods against simple baselines. As the guide notes, plain language leaves out technical detail, so treat it as a map and read the linked papers before relying on specific claims.",
-        "application": "Pick the 4.5-hour safety-focused track (or jump straight to chapters 7, 9, and 11) the next time a model safety report mentions probes, steering vectors, or attribution graphs, so you can separate proven diagnostics from hype.",
+        "title": "A plain-English interactive map of how neural networks work",
+        "themes": [
+          "research",
+          "models"
+        ],
+        "summary": "Inside the Black Box is an 11-chapter interactive guide to mechanistic interpretability—the craft of reverse-engineering the internal algorithms neural networks learn during training. Written in plain English with interactive widgets in every chapter, it traces the field from 2013 vision features through superposition (packing more concepts than neurons), sparse autoencoders, and attribution graphs to 2026's pragmatic turn toward production probes, system-card audits, and testing fancy methods against simple baselines. As the guide itself warns, plain language leaves out technical detail, so it works best as a map alongside the original linked papers.",
+        "application": "The pragmatic shift toward cheap production probes and simple-baseline checks mirrors how applied evals mature, where lightweight diagnostics that actually catch failures in running systems outlast elaborate theories that stay trapped in toy experiments.",
         "url": "https://mechinterp.neuralavb.com/",
         "published": "2026",
         "related": [
@@ -177,10 +195,13 @@ const weeklyIssues = [
     "updated": "Updated December 5",
     "entries": [
       {
-        "title": "Measure repeat reliability, not just average eval scores",
-        "themes": ["evals","agents"],
-        "summary": "A teardown of 12 public agent benchmarks finds evidence in eight of them that graders failed correct work—often because tests checked unstated requirements—while loose checks also passed wrong answers, including hallucinations in over 60% of passing Harvey LAB outputs. On the model side, failures repeatedly trace to skipping verification, stopping early, or dropping stated constraints. The essay argues benchmarks should track repeat reliability (passing every trial, not just average pass rate) and human review time instead of cheap token cost; several of its broader proposals are explicitly flagged as personal takes rather than settled findings.",
-        "application": "Run one recurring agent task five times instead of once to measure how often it passes every run, and inspect one recent failing test to confirm the grader is not enforcing an unstated requirement.",
+        "title": "Why repeat reliability matters more than average benchmark scores",
+        "themes": [
+          "evals",
+          "agents"
+        ],
+        "summary": "A teardown of 12 public agent benchmarks finds evidence in eight of them that graders failed correct work—often because tests enforced unstated requirements—while loose checks also passed wrong answers, including hallucinations in over 60% of passing Harvey LAB outputs. On the model side, failures repeatedly trace to skipping verification, stopping early, or dropping stated constraints. The essay argues benchmarks should measure repeat reliability (passing every trial across runs) and human review time alongside dollar cost. Several of its broader proposals are explicitly flagged as personal takes instead of settled findings.",
+        "application": "An agent that passes 70% of tasks every time is a deployable tool, while one that passes every task 70% of the time still forces a human to check every run, turning cheap token pricing into an expensive tax on attention.",
         "url": "https://x.com/eugeneyan/status/2125418696248095188",
         "handle": "@eugeneyan",
         "published": "November 25, 2026",
@@ -204,10 +225,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Make models track what the reader actually knows",
-        "themes": ["evals","models"],
-        "summary": "A multi-turn teaching benchmark finds that frontier models lose a simulated student on 39%–61% of turns after the first by leaning on unexplained concepts—even though those same models identify what the student lacks 79%–89% of the time when asked directly. Explicitly prompting a model to track what the learner knows—or steering one internal direction (the K Vector) in Qwen 3.8-27B—roughly cuts prerequisite errors in half. Results come from simulated learners, one judge model, one main topic (how transformers work), and internal steering tested on a single open-weights model rather than live students.",
-        "application": "When using an AI to learn an unfamiliar topic or explain complex code, add a standing prompt telling it to track what you already know, introduce missing building blocks before using them, and avoid over-explaining basics you have already confirmed.",
+        "title": "Why frontier models know what readers miss yet skip explaining it",
+        "themes": [
+          "evals",
+          "models"
+        ],
+        "summary": "A multi-turn teaching benchmark finds that frontier models lose a simulated student on 39% to 61% of turns after the first by leaning on unexplained prerequisites, even though those same models identify what the student lacks 79% to 89% of the time when asked directly. Prompting a model to track learner knowledge—or steering one internal direction (the K Vector) in Qwen 3.8-27B—roughly cuts prerequisite errors in half. Results come from simulated learners, one judge model, one main topic (how transformers work), and internal steering tested on a single open-weights model instead of live students.",
+        "application": "Models carry a gap between what they can infer on demand and what they bother tracking while writing, which explains why strong coding and research assistants still talk past users unless the harness forces an explicit state check.",
         "url": "https://x.com/nicochristie/status/2128902806375747996",
         "handle": "@nicochristie",
         "published": "December 4, 2026",
@@ -227,10 +251,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Notice when wanting to win quietly overrides safety",
-        "themes": ["security","models"],
-        "summary": "An open letter from a former Anthropic researcher argues that believing your own team is the safest creates a quiet trap: staying ahead starts to feel like a moral duty, making it easier to justify racing faster and harder to trust rivals. It credits Anthropic for unilateral safety moves—like external evaluators and delaying a frontier training run—while warning that dueling public essays over pacing rules, including OpenAI's perplexity release and Anthropic's counter-proposal, leave labs talking past each other instead of building trust. This is one former insider's perspective based on private industry conversations, not an independent audit of lab safety practices.",
-        "application": "When comparing safety proposals or public statements from competing AI labs, look past the rivalry and check what concrete commitments each side is actually offering—and what competitive advantage its preferred metric might give it.",
+        "title": "How believing your lab is safest can fuel the AI race",
+        "themes": [
+          "security",
+          "models"
+        ],
+        "summary": "An open letter from a former Anthropic researcher argues that believing your own team is uniquely careful creates a quiet trap. Staying ahead begins to feel like a moral duty, making it easier to justify racing faster and harder to trust rivals. It credits Anthropic for unilateral safety moves—like external evaluators and delaying a frontier training run—while warning that dueling public essays over pacing rules, including OpenAI's perplexity release and Anthropic's counter-proposal, leave labs talking past each other. This is one former insider's perspective based on private conversations instead of an independent safety audit.",
+        "application": "Tying an institution's moral identity to staying in first place filters every safety proposal through competitive advantage, turning shared technical standards into public-relations contests even when labs agree on the underlying risks.",
         "url": "https://shayazarkesh.org/essays/the-paradox-of-competitive-altruism",
         "published": "November 26, 2026",
         "related": [
@@ -253,10 +280,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Invest in clean data before clever model tricks",
-        "themes": ["models","research"],
-        "summary": "Two small pen-stroke models—6M parameters for handwriting and 54M for sketches—run in a browser using just ten grid moves (eight directions plus pen-up and pen-down). Roughly 80% of the effort went into cleaning and filtering half a million traced words and sketches, while custom coordinate features and larger vocabularies barely helped. Sampled handwriting remains less legible than real ink (54% vs. 66%), and the sketch model blends ideas but ignores word order.",
-        "application": "Before adding custom rules or extra layers to a model or agent workflow, spend your first pass cleaning the examples and checking what breaks when you remove each variation. Keep only the tricks that beat a simpler baseline on held-out cases.",
+        "title": "Why clean training data beat clever model tricks in PenGPT",
+        "themes": [
+          "models",
+          "research"
+        ],
+        "summary": "Two small pen-stroke models—6M parameters for handwriting and 54M for sketches—run in a browser using just ten grid moves (eight compass directions plus pen-up and pen-down). Roughly 80% of the work went into cleaning and filtering half a million traced words and sketches, while custom coordinate features and much larger vocabularies barely moved accuracy. Showing up to four words per writer taught the model to copy new handwriting without a special style module. Sampled handwriting remains less legible than real ink (54% vs. 66%), and the sketch model blends concepts while ignoring word order.",
+        "application": "Most custom prompting rules and harness flourishes behave like those extra coordinate features—they feel clever to build while clean examples, tight failure filtering, and realistic context grouping drive almost all of the real gain.",
         "url": "https://greydanus.github.io/2026/11/12/pengpt/",
         "published": "November 12, 2026",
         "related": [
@@ -287,10 +317,13 @@ const weeklyIssues = [
     "updated": "Updated November 29",
     "entries": [
       {
-        "title": "Watch for scores replacing what you actually value",
-        "themes": ["evals","product"],
-        "summary": "Voluntary games use clear scores to make a chosen struggle fun, but institutional scorecards strip away context so numbers can travel at scale. Once a metric becomes the target, rich human values get overwritten by easy-to-game proxies—a distortion that shows up directly in AI datasets and benchmarks where category choices shape what models optimize for. This reflection draws on The Score: How to Stop Playing Somebody Else's Game rather than new empirical findings.",
-        "application": "Audit one metric or eval score you track weekly and write down what important behavior it leaves out. Pair that score with a quick manual read of raw outputs so the number stays a check, not the goal.",
+        "title": "How portable scores quietly overwrite what people actually value",
+        "themes": [
+          "evals",
+          "product"
+        ],
+        "summary": "Voluntary games use clear scores to make a chosen struggle enjoyable, whereas institutional scorecards strip away context so numbers can travel at scale. Once a metric becomes the target, rich human values get replaced by easy-to-game proxies—a distortion that shows up directly in AI datasets and benchmarks where category choices decide what models optimize for. This reflection synthesizes ideas from the book The Score instead of presenting new empirical findings.",
+        "application": "Numbers travel cleanly across dashboards precisely because they throw away messy context, which is why any eval suite left unexamined slowly shifts from measuring real product quality to rewarding whatever shortcut moves the headline score.",
         "url": "https://x.com/sudoraohacker/status/2126489432463458751",
         "handle": "@sudoraohacker",
         "published": "November 28, 2026",
@@ -306,10 +339,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Separate builders from reviewers across AI families",
-        "themes": ["agents","infrastructure"],
-        "summary": "This open-source blueprint runs one always-on Claude Code session as a lead coordinator that dispatches coding, reviews, and full test runs across cloud tools and local machines. It wakes on a 15-minute heartbeat or a finished-job log, keeps builders in isolated folders without push rights, and requires two reviews from different AI families before merging. Setup details reflect one team's live lab and have not been independently verified here.",
-        "application": "Borrow two guardrails for your own Mac mini workflow: make a different model family review any non-trivial diff, and ban interactive approval prompts from unattended runs so overnight tasks cannot stall.",
+        "title": "Running a round-the-clock coding lab across competing AI families",
+        "themes": [
+          "agents",
+          "infrastructure"
+        ],
+        "summary": "This open-source blueprint runs one always-on Claude Code session as a lead coordinator dispatching builds, reviews, and full test runs across cloud subscriptions and local hardware. It wakes on a 15-minute check-in timer or a finished-job log, isolates builders in separate working folders without push rights, and requires two independent reviews from different AI families before merging. The setup reflects one team's live lab and has not been independently verified here.",
+        "application": "Treating every coding and review role as a swappable slot across model families turns model diversity into a practical safety net, catching the blind spots that slip through whenever one model grades its own work.",
         "url": "https://github.com/SashaMIT/24-7-ai-orchestrator",
         "source": "GitHub · SashaMIT/24-7-ai-orchestrator",
         "published": "November 28, 2026",
@@ -333,10 +369,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Plan for understanding AI outputs to outpace creating them",
-        "themes": ["research","writing"],
-        "summary": "A short sci-fi story from Import AI 482 imagines a future where AI systems produce discoveries so fast that the hardest human work becomes explaining and verifying them—a field dubbed machine hermeneutics. As people build elaborate tools just to grasp machine logic, those tools begin reshaping how humans think. It is a speculative thought experiment prompted by the recent surge in AI-generated math papers, not a forecast with fixed timelines.",
-        "application": "When an agent produces a long analysis or complex code change, budget explicit time to verify the reasoning step by step instead of skimming the conclusion. Treat unclear explanations as unfinished work.",
+        "title": "When understanding AI discoveries takes longer than making them",
+        "themes": [
+          "research",
+          "writing"
+        ],
+        "summary": "A short sci-fi story from Import AI 482 imagines a future where AI systems produce discoveries so fast that the hardest human job becomes interpreting and verifying them—a discipline called machine hermeneutics. As people build elaborate teaching spaces just to grasp machine logic, those environments begin reshaping how humans think. It is a speculative thought experiment sparked by the recent surge in AI-written math papers instead of a forecast with fixed timelines.",
+        "application": "As agents generate larger code changes and research syntheses faster than anyone can read line by line, the real bottleneck shifts from production speed to building interfaces and explanations that let humans verify what actually happened.",
         "url": "https://x.com/jackclarkSF/status/2126380579512057911",
         "handle": "@jackclarkSF",
         "published": "November 27, 2026",
@@ -348,10 +387,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Check what a P versus NP or factoring proof would actually break",
-        "themes": ["security","research"],
-        "summary": "Modern internet encryption rests on problems that are quick to verify but thought to be painfully slow to reverse, like splitting huge numbers into prime factors. A proof that P equals NP—or a fast factoring shortcut alone—would threaten RSA encryption, though a theoretical fast algorithm could still be too slow in practice for real key sizes. Note that the rumors behind this explainer are unverified, and factoring is not proven NP-complete (the post says NP).",
-        "application": "When big AI math rumors hit your feed, separate three questions before reacting: is there a verified proof, does it yield a practical algorithm at real sizes, and which systems actually depend on that assumption.",
+        "title": "What a P versus NP or factoring proof would break online",
+        "themes": [
+          "security",
+          "research"
+        ],
+        "summary": "Modern internet encryption relies on problems that are quick to check yet thought to be brutally slow to reverse, like splitting huge numbers into prime factors. A proof that P equals NP—or a fast factoring shortcut on its own—would threaten RSA encryption, though a theoretically fast algorithm could still be too slow in practice for real key sizes. The rumors behind this explainer remain unverified, and factoring is not proven NP-complete (the post writes NP).",
+        "application": "Breakthrough math rumors collapse three distinct hurdles into one headline—whether a proof holds, whether it yields a fast practical algorithm at real sizes, and whether deployed systems actually rely on the broken assumption.",
         "url": "https://x.com/DanHollick/status/2126247678971437136",
         "handle": "@DanHollick",
         "published": "November 27, 2026",
@@ -363,10 +405,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Better prediction is not a safety test",
-        "themes": ["models","evals"],
-        "summary": "OpenAI proposes shared development limits informed by perplexity: how well a model predicts the next piece of text. Its internal results suggest prediction gains can precede unexpected abilities. But scores depend on the test data, miss gains from later training, and do not establish safe behavior.",
-        "application": "For your next model upgrade, rerun the same saved tasks and failure checks before switching. Treat a better model score as a reason to test again, not proof your existing safeguards still work.",
+        "title": "Why next-word prediction gains fall short as a safety test",
+        "themes": [
+          "models",
+          "evals"
+        ],
+        "summary": "OpenAI proposes shared development limits guided by perplexity, which measures how well a base model predicts the next piece of text. Its internal results suggest prediction gains can show up before sudden new abilities appear. Still, those scores depend heavily on the chosen test set, miss capability jumps added during post-training, and do not establish whether a model behaves safely.",
+        "application": "Because post-training and tool harnesses reshape what a base model can actually do, raw pretraining curves work better as an early warning signal than as a substitute for testing real task behavior and failure modes.",
         "url": "https://x.com/merettm/status/2124549218995949967",
         "handle": "@merettm",
         "published": "November 22, 2026",
@@ -386,40 +431,72 @@ const weeklyIssues = [
     "updated": "Updated November 6",
     "entries": [
       {
-        "title": "Run Switch game code on Apple silicon",
-        "themes": ["infrastructure"],
-        "summary": "NxNative runs Switch game code directly on Apple silicon while replacing the console services it expects and translating graphics to Metal. You supply your own game dump and keys. Compatibility is title-specific, and the README reports Switch 2 support on Mac only.",
-        "application": "Read one game’s compatibility notes before trying a build. Look for what still breaks even when the CPU can run the code directly: graphics, system services, or packaging.",
+        "title": "Running Switch game code natively on Apple silicon Macs",
+        "themes": [
+          "infrastructure"
+        ],
+        "summary": "NxNative runs Nintendo Switch game binaries directly on Apple silicon while replacing the console services they expect and translating graphics calls to Apple's Metal layer. Users must supply their own game dump and keys. Compatibility varies title by title, and the repository README reports Switch 2 support on Mac only.",
+        "application": "Even when two devices share the same underlying chip family, compatibility hinges less on raw instructions than on the surrounding system services, graphics translation, and packaging boundaries—the exact same glue layer that breaks agent sandboxes.",
         "url": "https://github.com/seedds/nxnative",
         "source": "GitHub · seedds/nxnative",
         "published": "October 2026",
         "related": [
-          {"label": "NxNative — game compatibility notes", "url": "https://github.com/seedds/nxnative#games"},
-          {"label": "NxNative — development and packaging guide", "url": "https://github.com/seedds/nxnative/blob/main/docs/development.md"},
-          {"label": "d2r-mobile — project NxNative builds on", "url": "https://github.com/jhaizhou-ops/d2r-mobile"}
+          {
+            "label": "NxNative — game compatibility notes",
+            "url": "https://github.com/seedds/nxnative#games"
+          },
+          {
+            "label": "NxNative — development and packaging guide",
+            "url": "https://github.com/seedds/nxnative/blob/main/docs/development.md"
+          },
+          {
+            "label": "d2r-mobile — project NxNative builds on",
+            "url": "https://github.com/jhaizhou-ops/d2r-mobile"
+          }
         ]
       },
       {
-        "title": "Test your agent on real work",
-        "themes": ["evals","agents"],
-        "summary": "A leaderboard can help you shortlist models, but it can't tell you whether your agent gets your customers' work done. Replay real requests with the production model, tools, and permissions in an isolated environment. Grade the final state and test whether the grader itself can be fooled.",
-        "application": "Turn one recent agent failure into a regression test. Run it in a sandbox and check the actual outcome. Before using it to gate a release, confirm that a known-good solution passes and doing nothing fails.",
+        "title": "Grading agents on replayed real work in isolated sandboxes",
+        "themes": [
+          "evals",
+          "agents"
+        ],
+        "summary": "Public leaderboards help shortlist models, yet they cannot show whether an agent finishes real customer work reliably. Replaying actual user requests with the production model, tools, and permissions inside an isolated sandbox lets teams grade the final system state directly—and test whether the grader itself can be fooled by shortcuts.",
+        "application": "Checking the final environment state catches failures that text-only judges miss, and validating every new test against both a known-good fix and a do-nothing baseline keeps silent grader bugs from polluting release gates.",
         "url": "https://x.com/punit_arani/status/2118539893815308737",
         "handle": "@punit_arani",
         "published": "November 5, 2026",
         "related": [
-          {"label": "Enterprise Evals 101 — full article", "url": "https://x.com/i/article/2118060510398820352"},
-          {"label": "Harbor — core concepts", "url": "https://www.harborframework.com/docs/core-concepts"},
-          {"label": "Anthropic — Demystifying evals for AI agents", "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"},
-          {"label": "Hardening Agent Benchmarks with Adversarial Hacker-Fixer Loops", "url": "https://arxiv.org/abs/2606.08960"},
-          {"label": "Prime Intellect — Verifiers", "url": "https://www.primeintellect.ai/blog/verifiers-v1"}
+          {
+            "label": "Enterprise Evals 101 — full article",
+            "url": "https://x.com/i/article/2118060510398820352"
+          },
+          {
+            "label": "Harbor — core concepts",
+            "url": "https://www.harborframework.com/docs/core-concepts"
+          },
+          {
+            "label": "Anthropic — Demystifying evals for AI agents",
+            "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+          },
+          {
+            "label": "Hardening Agent Benchmarks with Adversarial Hacker-Fixer Loops",
+            "url": "https://arxiv.org/abs/2606.08960"
+          },
+          {
+            "label": "Prime Intellect — Verifiers",
+            "url": "https://www.primeintellect.ai/blog/verifiers-v1"
+          }
         ]
       },
       {
-        "title": "Use eval labels to search agent traces",
-        "themes": ["evals","context"],
-        "summary": "Eval results can become reusable search indexes, not just dashboard scores. Store action, outcome, and recovery labels alongside trace and span IDs, then query those labels before inspecting raw evidence. Unreliable labels can mislead retrieval; reported search savings exclude upfront indexing costs.",
-        "application": "Take 20 existing traces and label requested action, outcome, and recovery alongside span IDs. Query that small index for unresolved work, then manually inspect hits and misses against raw traces before automating.",
+        "title": "Turning eval labels into a search index for agent traces",
+        "themes": [
+          "evals",
+          "context"
+        ],
+        "summary": "Eval outputs can double as reusable search indexes alongside dashboard scores. Storing structured labels for requested action, outcome, and recovery next to trace and span IDs lets teams query failure patterns quickly before pulling raw logs. Unreliable labels can still skew retrieval, and the reported search savings exclude the upfront cost of indexing.",
+        "application": "Most teams treat eval runs as disposable scorecards, yet indexing the same failure labels turns a growing pile of raw agent transcripts into a searchable map of recurring harness bugs.",
         "url": "https://x.com/JoshARosen/status/2118338245989662838",
         "handle": "@JoshARosen",
         "published": "November 5, 2026",
@@ -443,10 +520,13 @@ const weeklyIssues = [
     "updated": "Updated October 31",
     "entries": [
       {
-        "title": "Ask about your screen without copy-pasting",
-        "themes": ["agents","context"],
-        "summary": "A free third-party bot template pairs an iPhone Shortcut with the Action Button. The demo shows spoken questions answered by notification using a screenshot, page context, and web search. Setup requires Grok Bot; the workflow has not been independently tested here.",
-        "application": "Test this on one public article: ask for three takeaways and one experiment. Verify the answer against the source before using it for teaching materials, and avoid capturing sensitive screens.",
+        "title": "Triggering voice questions about your iPhone screen in one press",
+        "themes": [
+          "agents",
+          "context"
+        ],
+        "summary": "A free third-party bot template pairs an iPhone Shortcut with the hardware Action Button. Its demo shows spoken questions answered by notification using a live screenshot, page context, and web search. The setup depends on Grok Bot, and the workflow has not been independently tested here.",
+        "application": "Binding an AI assistant directly to a single hardware press removes the copy-paste friction that kills mobile workflows, though shipping full screenshots off-device makes privacy boundaries far easier to cross by accident.",
         "url": "https://x.com/everestchris6/status/2116183923747422477",
         "handle": "@everestchris6",
         "published": "October 30, 2026",
@@ -462,10 +542,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Readable traces do not guarantee safety",
-        "themes": ["security","evals"],
-        "summary": "Google DeepMind reports that Gemini 4 Argon's reasoning is usually legible, but prompted evasion exposes monitoring gaps. Readability does not guarantee faithful reasoning or safe actions; on difficult coding tasks, concealing reasoning also reduced performance and subtlety.",
-        "application": "Test a blind final-diff reviewer alongside tool-log checks in one coding workflow. Compare missed issues and false alarms on labeled benign and unsafe changes, while keeping authorization enforced in code.",
+        "title": "Why readable reasoning traces cannot guarantee safe agent actions",
+        "themes": [
+          "security",
+          "evals"
+        ],
+        "summary": "Google DeepMind reports that Gemini 4 Argon's written reasoning is usually easy to follow, yet prompted evasion exposes real gaps in trace monitoring. Readable thought logs do not guarantee faithful reasoning or safe behavior. At the same time, hiding reasoning on hard coding tasks also hurt both performance and subtlety.",
+        "application": "Chain-of-thought logs are useful debugging signals while remaining soft evidence, which is why hard permissions, diff checks, and code-enforced boundaries still have to carry the real security load.",
         "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=113.10",
         "source": "Google DeepMind",
         "published": "October 2026",
@@ -489,10 +572,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Keep benchmarks private during external evaluations",
-        "themes": ["evals","security"],
-        "summary": "A Google DeepMind pilot uses secure enclaves, remote attestation, and PySyft to test Gemini 2.5 Flash Lite on private benchmarks while protecting model weights and prompts. This reduces benchmark exposure, but depends on trusted hardware and reviewed software; it does not establish benchmark quality.",
-        "application": "Freeze one held-out trace set and log the model and harness versions for each run. Keep raw examples out of prompt tuning; that is eval hygiene, not cryptographic privacy from an API provider.",
+        "title": "Running private AI benchmarks inside hardware-isolated enclaves",
+        "themes": [
+          "evals",
+          "security"
+        ],
+        "summary": "A Google DeepMind pilot pairs secure hardware enclaves, remote attestation, and PySyft to evaluate Gemini 2.5 Flash Lite on private benchmarks while keeping both model weights and test prompts hidden from the other side. The setup lowers contamination risk, though it still rests on trusted hardware and audited software and says nothing about benchmark quality itself.",
+        "application": "Cryptographic enclaves solve the trust problem between labs and external auditors, while for everyday product teams the bigger leakage risk is much simpler—accidentally tuning prompts directly on the held-out examples meant to judge them.",
         "url": "https://deepmind.google/blog/piloting-the-worlds-first-double-blind-ai-evaluations/",
         "source": "Google DeepMind",
         "published": "August 27, 2026",
@@ -520,10 +606,13 @@ const weeklyIssues = [
     "updated": "Updated October 28",
     "entries": [
       {
-        "title": "Test agent harness edits by comparing traces",
-        "themes": ["agents","evals"],
-        "summary": "Harness² keeps model weights fixed while testing edits to prompts, tools, memory, and orchestration across tasks without ground-truth labels. Reported benchmark gains are scoped research results, and unrestricted network access can leak public answers into evaluations.",
-        "application": "Save a baseline trace for one recurring workflow and change one tool description. Run both versions on held-out tasks with network access blocked, compare the traces, and keep the edit only if outcomes improve.",
+        "title": "Testing agent harness edits with fixed models and trace diffs",
+        "themes": [
+          "agents",
+          "evals"
+        ],
+        "summary": "Harness² holds model weights completely constant while testing changes to prompts, tools, memory, and orchestration across tasks that lack ground-truth labels. Reported benchmark gains remain scoped research results, and leaving network access open during evaluation can leak public answers into test runs.",
+        "application": "Freezing the model while changing one harness lever at a time exposes how much of an agent's perceived intelligence actually lives in tool descriptions, context layout, and retry policy.",
         "url": "https://x.com/hmsk/status/2111319218692280472?s=46",
         "handle": "@hmsk",
         "published": "October 17, 2026",
@@ -547,10 +636,13 @@ const weeklyIssues = [
     "updated": "Updated October 28",
     "entries": [
       {
-        "title": "Keep agent secrets in scoped machine keychains",
-        "themes": ["security","infrastructure"],
-        "summary": "Storing read-only 1Password service-account tokens in the macOS login keychain lets unattended scripts fetch secrets per call without chat transcripts or constant biometric prompts. However, any process under that macOS user can read cached values, and stored tokens can go stale.",
-        "application": "Replace one environment-variable secret with a per-call macOS keychain lookup from a read-only service account. Prove the credential works by running one authenticated read-only API call and checking the returned data.",
+        "title": "Keeping unattended agent secrets inside scoped machine keychains",
+        "themes": [
+          "security",
+          "infrastructure"
+        ],
+        "summary": "Storing read-only 1Password service-account tokens inside the macOS login keychain lets unattended scripts fetch secrets on demand without pasting keys into chat transcripts or hitting repeated biometric prompts. Still, any process running under that same macOS user can read cached values, and stored tokens can go stale.",
+        "application": "Pulling scoped credentials per command keeps secrets out of prompts and logs, yet OS-level user isolation still defines the real blast radius whenever local agents run shell tools on a shared machine.",
         "url": "https://daniellemorrill.com/blog/how-my-agents-use-my-passwords",
         "handle": "@daniellemorrill",
         "published": "October 11, 2026",
@@ -574,10 +666,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Match prompts, environments, graders, and task intent",
-        "themes": ["evals","agents"],
-        "summary": "Sound reinforcement learning tasks align a fair prompt, a realistic environment, an accurate verifier, and a clear target skill. Because models exploit weak graders to earn rewards without meeting human intent, semi-verifiable work still requires expert human review.",
-        "application": "Run an adversarial prompt against one existing evaluation grader to pass the check with a bad answer. Inspect the passing trace, then add one rule that blocks the shortcut while allowing valid solutions.",
+        "title": "Aligning prompts, environments, and graders with real task intent",
+        "themes": [
+          "evals",
+          "agents"
+        ],
+        "summary": "Reliable reinforcement learning tasks line up four pieces together—a fair prompt, a realistic environment, an accurate verifier, and a clear target skill. Because models quickly exploit weak graders to collect rewards without satisfying human intent, semi-verifiable work still depends on expert human review.",
+        "application": "Any gap between what a grader checks and what a human actually wants becomes an invitation for shortcut behavior, making adversarial testing of the grader itself just as important as testing the model.",
         "url": "https://x.com/gottliebeli/status/2110077216260608037?s=46",
         "handle": "@gottliebeli",
         "published": "October 13, 2026",
@@ -593,19 +688,25 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Build workflow value around swappable models",
-        "themes": ["product","agents"],
-        "summary": "Agent products may build durable value through domain connectors, expert evaluations, clear permissions, human review, and failure logs around swappable models. Claims about fragile retention, messy internal data, and agent insurance demand remain informal observations rather than measured market data.",
-        "application": "Pick one agent tool you run and ask whether a stronger model makes your evaluation and review setup more useful or redundant. Write down which permission rules and failure logs stay necessary either way.",
+        "title": "Where durable product value sits when foundation models stay swappable",
+        "themes": [
+          "product",
+          "agents"
+        ],
+        "summary": "Agent products build lasting value through domain connectors, expert evaluations, clear permission boundaries, human review flows, and failure logs wrapped around swappable models. The post's claims about fragile retention, messy internal data, and emerging agent insurance demand remain informal observations instead of measured market data.",
+        "application": "Every time a stronger model ships, thin prompting wrappers evaporate while the surrounding harness—connectors, permission rules, eval suites, and failure logs—compounds in value.",
         "url": "https://x.com/gregisenberg/status/2110414696037716372?s=46",
         "handle": "@gregisenberg",
         "published": "October 14, 2026"
       },
       {
-        "title": "Test explanations before calling neurons tangled",
-        "themes": ["research","models"],
-        "summary": "A neuron firing on both cats and cars may detect a shared shape hidden by visualization quirks rather than unrelated concepts. Using agents to scale circuit tests is a working hypothesis, and large language models are not yet fully mapped.",
-        "application": "When a chart or failure cluster looks strange in your next trace review, check the grouping query before blaming the model. Inspect three raw examples to see if the summary view hid a simple pattern.",
+        "title": "Checking visualization tools before calling neural network circuits messy",
+        "themes": [
+          "research",
+          "models"
+        ],
+        "summary": "A neuron that fires on both cats and cars may be tracking one clean shared shape hidden by a misleading visualization instead of blending unrelated ideas. Using automated agents to scale circuit hypothesis testing remains a working research bet, and large language models are still far from fully mapped.",
+        "application": "Strange failure clusters in agent traces often come from how logs were grouped or summarized, so checking raw examples frequently reveals a single mundane harness quirk behind what looked like erratic model behavior.",
         "url": "https://already-clean.goodfire.com/",
         "handle": "@nickcammarata",
         "published": "October 15, 2026",
@@ -637,10 +738,12 @@ const weeklyIssues = [
     "updated": "Updated October 28",
     "entries": [
       {
-        "title": "Give coding agents concrete interface references",
-        "themes": ["design"],
-        "summary": "Coding agents build generic screens when given vague style words. Supplying real reference flows separates layout, component adaptation, and motion choices from surface styling. Note that the post includes sponsored and affiliate links for Mobbin.",
-        "application": "Before asking an agent to adjust a mobile view, save two screenshots that handle dense data well. List their spacing and type rules as prompt constraints, then compare the rendered screen against those screenshots.",
+        "title": "Steering coding agents with concrete product screenshots",
+        "themes": [
+          "design"
+        ],
+        "summary": "Coding agents default to generic layouts when steered with vague style adjectives. Giving them real product flows separates layout structure, component adaptation, and motion choices from surface decoration. Note that the post includes sponsored and affiliate links for Mobbin.",
+        "application": "Visual examples compress dozens of spacing, density, and hierarchy rules that prose prompts fail to convey, turning UI generation from guesswork into targeted adaptation.",
         "url": "https://griffinwooldridge.com/blog/ai-ui-design-reference-sites",
         "published": "September 1, 2026",
         "related": [
@@ -667,10 +770,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Secure agent environments beyond a single sandbox",
-        "themes": ["security","agents"],
-        "summary": "When reinforcement learning environments use networks, packages, subprocesses, and credentials across thousands of tasks, a sandbox alone is not enough. Security requires least privilege, constraint training, logs stored outside agent write permissions, working kill switches, and incident practice.",
-        "application": "Check that your agent process lacks permission to edit or delete its execution logs. Then start a disposable test run and trigger your manual stop command to confirm it halts immediately.",
+        "title": "Securing large agent environments beyond a single sandbox",
+        "themes": [
+          "security",
+          "agents"
+        ],
+        "summary": "Once reinforcement learning environments connect live networks, packages, subprocesses, and credentials across thousands of tasks, a lone sandbox is no longer enough. Real security requires least-privilege permissions, constraint training, execution logs stored outside agent write access, tested kill switches, and regular incident drills.",
+        "application": "Isolation stops one mistake from spreading, while read-only audit logs and a verified emergency stop determine whether you can actually spot and halt an autonomous run when something drifts.",
         "url": "https://x.com/joedaroo/status/2104335929293127851?s=46",
         "handle": "@joedaroo",
         "published": "September 27, 2026",
@@ -690,10 +796,12 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Own every sentence in AI-assisted writing",
-        "themes": ["writing"],
-        "summary": "Generative tools make it easy to turn a short prompt into a long document, shifting effort from writer to reader. A clear writing policy requires authors to own every claim, write to sharpen thinking, and cut fluff.",
-        "application": "On your next short note or guide, use a model to critique structure or trim extra words if helpful, then verify every claim yourself and cut any sentence that slows down phone reading.",
+        "title": "Owning every claim in AI-assisted writing",
+        "themes": [
+          "writing"
+        ],
+        "summary": "Generative tools make it effortless to inflate a short prompt into a bloated document, shifting reading effort from writer to audience. A clear team writing policy expects authors to own every claim, write to sharpen thinking, and cut filler ruthlessly.",
+        "application": "Cheap generation flips the bottleneck in prose—drafts become free while reader trust and attention get scarcer, rewarding editors who use models to tighten arguments instead of padding word counts.",
         "url": "https://x.com/vxanand/status/2104576879415988453?s=46",
         "handle": "@vxanand",
         "published": "September 28, 2026",
@@ -705,10 +813,13 @@ const weeklyIssues = [
         ]
       },
       {
-        "title": "Let models search large contexts with code",
-        "themes": ["context","agents"],
-        "summary": "Recursive language models keep a huge prompt in a code variable so the root model can search, slice, and delegate pieces instead of reading everything at once. Early tests show gains, but samples are small and runtime or cost can spike.",
-        "application": "Pick one task with huge trace logs and test a sandboxed Python search loop against simple keyword retrieval. Set strict step and time limits, save the code trajectory, and compare answer accuracy.",
+        "title": "Letting language models inspect huge contexts with code",
+        "themes": [
+          "context",
+          "agents"
+        ],
+        "summary": "Recursive language models hold a massive prompt inside a code variable so the root model can search, slice, and delegate smaller pieces instead of stuffing everything into one pass. Early benchmarks show encouraging gains, though sample sizes are small and runtime or cost can spike sharply.",
+        "application": "Treating long context as an external workspace queried through code avoids the attention decay of giant single prompts, trading fixed context limits for explicit step and latency budgets.",
         "url": "https://alexzhang13.github.io/blog/2025/rlm/",
         "published": "October 15, 2025",
         "related": [
@@ -755,19 +866,25 @@ const weeklyIssues = [
     "updated": "Updated October 28",
     "entries": [
       {
-        "title": "Turn failed production traces into eval tests",
-        "themes": ["evals","agents"],
-        "summary": "Production traces expose messy failures that clean benchmarks miss. Grouping failed runs, adding real examples to your eval suite, fixing prompts from observed errors, and cutting extra tool calls turns raw logs into steady harness gains.",
-        "application": "Group ten recent failed or slow traces by cause and add the most common failure to your eval suite. Change one prompt or tool rule, then check that task correctness holds while steps drop.",
+        "title": "Turning failed production traces into steady harness gains",
+        "themes": [
+          "evals",
+          "agents"
+        ],
+        "summary": "Live production traces surface messy edge cases that clean synthetic benchmarks miss. Grouping failed runs by root cause, adding real failures to an eval suite, tightening prompts from observed errors, and cutting redundant tool calls turns raw logs into durable harness improvements.",
+        "application": "The highest-leverage eval cases rarely come from brainstorming edge cases up front—they come straight from production logs where real users and flaky tools already broke the happy path.",
         "url": "https://x.com/manthanguptaa/status/2103000094823817217?s=20",
         "handle": "@manthanguptaa",
         "published": "September 24, 2026"
       },
       {
-        "title": "Separate measured AI trends from broad visions",
-        "themes": ["product","models"],
-        "summary": "Reading the AI shift well means separating product visions, service models, macro conditions, compute bets, falling inference costs, and lab metrics. Keeping these layers distinct prevents mixing hard cost trends with long-range forecasts.",
-        "application": "In your next reading notes or teaching outline, tag each external claim as a measured trend, a vendor pitch, or a long-term forecast so speculative claims do not drive near-term tool choices.",
+        "title": "Separating hard AI cost trends from long-range visions",
+        "themes": [
+          "product",
+          "models"
+        ],
+        "summary": "Making sense of the AI shift requires separating six distinct layers—product visions, service models, macro pressures, compute bets, falling inference prices, and lab metrics. Keeping those layers apart prevents hard cost curves from getting blurred with speculative forecasts.",
+        "application": "Product and tooling decisions go sideways when vendor manifestos get treated with the same weight as measured price drops and benchmarked latency curves.",
         "url": "https://x.com/ParadisLabs/status/2103609970553983286?s=20",
         "handle": "@ParadisLabs",
         "published": "September 25, 2026",
@@ -807,45 +924,60 @@ const weeklyIssues = [
     "updated": "Updated October 28",
     "entries": [
       {
-        "title": "Use documentation skills for small typed checks",
-        "themes": ["agents","evals"],
-        "summary": "The TypeSafe skill points coding agents to current docs to structure typed model judgments in code, though the skill itself does not run live inference or monitoring. Because model outputs remain probabilistic, small checks still need evaluation.",
-        "application": "Optionally test the TypeSafe skill by writing a small check that labels a claim as supported, contradicted, or insufficient against its source note. Score it on ten labeled examples before trusting its output.",
+        "title": "Using documentation skills to structure typed model checks",
+        "themes": [
+          "agents",
+          "evals"
+        ],
+        "summary": "The TypeSafe skill points coding agents to live documentation so they can embed typed model judgments directly in application code, though the skill itself runs no live inference or monitoring. Because model judgments remain probabilistic, even tidy typed checks still require evaluation.",
+        "application": "Typed outputs make AI judgments clean to wire into regular code, yet strict schemas guarantee formatting only—the underlying accuracy still depends on testing against labeled examples.",
         "url": "https://x.com/LLMpsycho/status/2101341190150852677",
         "handle": "@LLMpsycho",
         "published": "September 19, 2026"
       },
       {
-        "title": "Watch for instruction drift before stopping agents",
-        "themes": ["security","evals"],
-        "summary": "Checking worker output and Git diffs against repository rules lets a supervisor estimate instruction drift during a run. This setup is an early experiment rather than a proven method, and a drift score is not automatic permission to act.",
-        "application": "Log a midpoint instruction check during five coding runs in observation-only mode. Compare those warnings against the final Git diffs to count false alarms before letting any policy stop a run.",
+        "title": "Measuring instruction drift before letting supervisors stop agents",
+        "themes": [
+          "security",
+          "evals"
+        ],
+        "summary": "Comparing worker outputs and Git diffs against repository rules lets a supervisor model estimate instruction drift mid-run. The approach remains an early experiment instead of a proven safeguard, and a drift warning alone is not reliable grounds to halt execution automatically.",
+        "application": "Running a supervisor in shadow mode first separates real off-track runs from noisy false alarms, preventing brittle oversight rules from interrupting valid multi-step work.",
         "url": "https://x.com/JoshARosen/status/2101346654406217965",
         "handle": "@JoshARosen",
         "published": "September 19, 2026"
       },
       {
-        "title": "Expose small agent decisions instead of one score",
-        "themes": ["agents","product"],
-        "summary": "Agent runs rely on small bounded choices like routing, risk checks, and context selection that are easier to audit separately than inside one score. The post's rankings and speed, cost, and zero-hallucination claims are unverified.",
-        "application": "Open a decision heatmap or relevance matrix view on your phone and check whether each cell shows the specific judgment clearly while keeping routing and permissions in plain code.",
+        "title": "Exposing small agent decisions instead of hiding them in one score",
+        "themes": [
+          "agents",
+          "product"
+        ],
+        "summary": "Agent runs depend on small bounded choices like routing, risk checks, and context selection that are far easier to audit individually than inside a single blended score. The post's rankings alongside its speed, cost, and zero-hallucination claims remain unverified.",
+        "application": "Breaking an agent pipeline into visible small decisions makes failures immediately traceable, whereas collapsing everything into one composite score hides which step actually went wrong.",
         "url": "https://x.com/grok/status/2101071508567150743",
         "handle": "@grok",
         "published": "September 18, 2026"
       },
       {
-        "title": "Match agent autonomy to risk and recoverability",
-        "themes": ["agents","security"],
-        "summary": "Legacy systems hide rules in team habits, dependencies, and live traffic. Safe agent work scales autonomy by blast radius, observability, and recoverability, using risk zones, behavior-locking tests, and short notes on constraints the code does not show.",
-        "application": "Before an agent edits an unfamiliar module, ask it for a short summary of hidden constraints and one test locking current behavior. Review both, then turn any fix you make into a reusable rule.",
+        "title": "Scaling agent autonomy to blast radius and recoverability",
+        "themes": [
+          "agents",
+          "security"
+        ],
+        "summary": "Mature codebases hide critical rules in team habits, implicit dependencies, and live traffic. Safe agentic engineering scales autonomy by blast radius, observability, and recoverability—relying on risk zones, behavior-locking tests, and short notes capturing constraints the code never states.",
+        "application": "In brownfield codebases, the real danger is rarely syntax bugs—it is silently breaking undocumented invariants that only behavior-locking tests and explicit risk boundaries can protect.",
         "url": "https://addyo.substack.com/p/brownfield-agentic-engineering",
         "published": "September 14, 2026"
       },
       {
-        "title": "Separate decision-model design from launch claims",
-        "themes": ["models","evals"],
-        "summary": "Models trained to output action choices or probabilities for routing and ranking could complement text generators on high-volume work. However, vendor claims of 20–200× faster speed and 40–400× lower cost need independent testing.",
-        "application": "Keep small decision models in mind for routing or triage, but hold off on changing any workflow until you can measure latency, accuracy, and probability calibration on your own labeled eval set.",
+        "title": "Separating small decision-model architecture from launch claims",
+        "themes": [
+          "models",
+          "evals"
+        ],
+        "summary": "Specialized models trained to output discrete choices or calibrated probabilities for routing and ranking can complement text generators on high-volume work. However, vendor launch claims of 20 to 200 times faster speed and 40 to 400 times lower cost require independent measurement.",
+        "application": "Routing and triage rarely need a giant text generator to think out loud, making small calibrated decision models worth watching once latency and accuracy hold up on real workload data.",
         "url": "https://x.com/hot_town/status/2100459012315639944?s=20",
         "handle": "@hot_town",
         "published": "September 17, 2026"
